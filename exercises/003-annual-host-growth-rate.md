@@ -110,7 +110,7 @@ BigQuery shows `-75.0` because the result is a `FLOAT64`, and it does not pad de
 
 ### 1. `LAG` takes the previous row, not the previous calendar year
 
-`LAG` looks at the row before, whatever year it has. If a year had no new hosts, it would not appear in `new_hosts_per_year`, and the next year would be compared with the last year that had hosts. That is what this problem asks for ("the previous available year"). If the question asked for the previous calendar year, I would first build a list of every year (for example with `GENERATE_ARRAY` in BigQuery), join the counts to it and fill the missing years with 0.
+`LAG` looks at the row before, whatever year it has. If a year had no new hosts, it would not appear in `new_hosts_per_year`, and the next year would be compared with the last year that had hosts. That is what this problem asks for ("the previous available year"). If the question asked for the previous calendar year, the missing years would have to appear with 0. See the variant [003.1 · calendar-year variant](003.1-annual-host-growth-rate-calendar-year.md).
 
 ### 2. Division between integers depends on the database
 
