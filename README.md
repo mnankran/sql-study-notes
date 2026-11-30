@@ -17,7 +17,7 @@ Queries I write while studying SQL, each one documented with the problem it solv
 |---|---|---|---|---|
 | 001 | [Duplicate Record Identification](exercises/001-duplicate-record-identification.md) | Deduplication | Solved | 2026-11-30 |
 | 002 | [Running Total for Different Genders](exercises/002-running-total-for-different-genders.md) | Running Totals | Solved | 2026-11-30 |
-| 003 | [Annual Host Growth Rate (YoY)](exercises/003-annual-host-growth-rate.md) | MoM & YoY Growth | Not solved | — |
+| 003 | [Annual Host Growth Rate (YoY)](exercises/003-annual-host-growth-rate.md) | MoM & YoY Growth | Solved | 2026-11-30 |
 | 004 | [Consecutive Login Days (3+ Streaks)](exercises/004-consecutive-login-streaks.md) | Gaps and Islands | Not solved | — |
 | 005 | [Event Sessionization with Time Gaps](exercises/005-event-sessionization-time-gaps.md) | Sessionization | Not solved | — |
 | 006 | [Product Usage Funnel Analysis](exercises/006-product-usage-funnel-analysis.md) | Funnel Analysis | Not solved | — |
