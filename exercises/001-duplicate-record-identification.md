@@ -78,8 +78,8 @@ ORDER BY customer_id;
 ## How it works
 
 1. **`PARTITION BY email`** splits the table into one window per email. All NULL emails fall into the same window, which is why the CASE checks `email IS NULL` and does not rely on `rn` alone.
-2. **`ORDER BY updated_at DESC, customer_id ASC`** puts the newest row first and breaks ties with the lowest ID, exactly as the rules ask.
-3. **`ROW_NUMBER()`** gives 1, 2, 3… with no repeats, so exactly one row per email gets `rn = 1`, even when dates tie. `RANK()` would give two rows the number 1 in a tie.
+2. **`ORDER BY updated_at DESC, customer_id ASC`** puts the newest row first and breaks ties with the lowest ID, as the rules ask (see Notes).
+3. **`ROW_NUMBER()`** numbers the rows 1, 2, 3… inside each email, so the row to keep is the one with `rn = 1` (see Notes).
 4. **The CASE** returns 0 for rows with no email and for the newest row of each email, and 1 for everything else.
 
 ## Result
@@ -96,6 +96,24 @@ ORDER BY customer_id;
 - Rows 4 and 5 tie on date; row 4 has the lower ID and is kept.
 - Row 3 has no email and is never flagged.
 
+## Notes
+
+### 1. `ROW_NUMBER()`, not `RANK()`, for deduplication
+
+When deduplicating, `ROW_NUMBER()` is a better fit than `RANK()`. `RANK()` gives the same number to rows that tie on the window's `ORDER BY`. If two rows with the same email share the latest `updated_at`, both get rank 1, both are kept, and the duplicate isn't flagged. `ROW_NUMBER()` never repeats a number, so exactly one row per email gets 1.
+
+`ROW_NUMBER()` alone picks one of the tied rows arbitrarily, though. That's why the window also orders by `customer_id ASC`: it breaks the tie predictably and follows the rule of keeping the lowest `customer_id`.
+
+Rows 4 and 5 (same email, same `updated_at`) in the sample input:
+
+| Window ORDER BY | Function | Row 4 | Row 5 | Outcome |
+|---|---|---|---|---|
+| `updated_at DESC` | `RANK()` | 1 | 1 | Both kept: no deduplication |
+| `updated_at DESC` | `ROW_NUMBER()` | 1 | 2 | One flagged, but which one is arbitrary |
+| `updated_at DESC, customer_id ASC` | `ROW_NUMBER()` | 1 | 2 | Row 5 flagged, as the rules ask |
+
+With the `customer_id` tie-breaker, `RANK()` would return the same numbers, because `customer_id` is unique. `ROW_NUMBER()` is still the safer choice whenever the `ORDER BY` columns can tie completely.
+
 ## Mistakes I made
 
 - **`update_at` instead of `updated_at`:** I misspelled the column name in both SELECTs and in the window ORDER BY, so the query failed. Fixed by using the exact name from the table.
@@ -103,7 +121,6 @@ ORDER BY customer_id;
 ## What I learned
 
 - `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` is the standard pattern to pick one row per group: the newest, the first, the cheapest.
-- Add a second column to the window ORDER BY to break ties in a predictable way.
 - `PARTITION BY` groups NULLs together, so rows "without a key" need their own rule.
 - The example on the problem page shows only part of the table, so an email that looks unique there may have newer copies in the full data. Write the query from the rules, not from the sample.
 
