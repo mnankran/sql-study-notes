@@ -1,6 +1,6 @@
 # 002 · Running Total for Different Genders
 
-**Pattern:** Running Totals · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Running Totals · **Topic:** Window functions · **Status:** Solved · **Date:** 2026-11-30
 
 **Source:** [DataVidhya: Running Total for Different Genders](https://datavidhya.com/coding-problems/questionDetails/question/running-total-for-different-genders/) · Pattern 2 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=312s) (Darshil Parmar)
 
@@ -54,31 +54,70 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Split the rows by gender, so each gender has its own running total.
+2. Order the rows inside each gender by day. Two scores on the same day tie, so add a second column that keeps the input order.
+3. Sum the points from the first row up to the current row, one row at a time.
 
 ## Query
 
 ```sql
--- my solution
+SELECT
+    gender,
+    day,
+    SUM(score_points) OVER (
+        PARTITION BY gender
+        ORDER BY day, ctid
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS total
+FROM scores
+ORDER BY gender, day, ctid;
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`PARTITION BY gender`** restarts the sum for each gender.
+2. **`ORDER BY day, ctid`** orders the rows by day and breaks ties with `ctid`. The table has no column for the input order (no id, no timestamp), so I used `ctid`, the PostgreSQL system column with the physical position of each row. Rows inserted earlier come first.
+3. **`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`** sums from the first row of the window up to the current row, counting each row as its own step.
+4. **The final `ORDER BY`** returns the rows in the order the problem asks for.
+
+### Why `ROWS` matters
+
+With `ORDER BY` inside `OVER`, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. `RANGE` treats rows with the same ordering value as peers and adds them together, so both day-1 rows of gender M would show 27. `ROWS` counts physical rows, so Bob's row shows 15 and Charlie's row shows 27.
+
+| Frame | M, day 1 (Bob) | M, day 1 (Charlie) |
+|---|---|---|
+| `RANGE` (default) | 27 | 27 |
+| `ROWS` | 15 | 27 |
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| gender | day | total |
+|---|---|---|
+| F | 1 | 10 |
+| F | 2 | 30 |
+| F | 3 | 45 |
+| F | 4 | 70 |
+| M | 1 | 15 |
+| M | 1 | 27 |
+| M | 2 | 45 |
+| M | 3 | 67 |
 
 ## Mistakes I made
 
-_To fill after solving._
+- **No final `ORDER BY`:** my first version ended at `FROM scores`. The output came in the right order because the window function had already sorted the rows, but SQL does not guarantee the output order without an `ORDER BY`, and the problem asks for gender and day. Fixed by adding `ORDER BY gender, day, ctid`.
 
 ## What I learned
 
-_To fill after solving._
+- A running total is `SUM() OVER (PARTITION BY ... ORDER BY ...)`.
+- When the ORDER BY of the window has ties, `RANGE` (the default frame) adds the tied rows together; `ROWS` adds them one at a time.
+- `ctid` keeps the physical insertion order in PostgreSQL, but it only exists there, and it changes after `UPDATE` or `VACUUM FULL`. In real tables, order by a stable column such as an id or a timestamp.
+- The order of the window and the order of the output are separate: the final result still needs its own `ORDER BY`.
 
 ## References
 
+- PostgreSQL window function frames: https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS
+- PostgreSQL system columns (`ctid`): https://www.postgresql.org/docs/current/ddl-system-columns.html
 - Problem: https://datavidhya.com/coding-problems/questionDetails/question/running-total-for-different-genders/
 - Video, pattern 2 (Running Totals): https://www.youtube.com/watch?v=cGtPup-EwrM&t=312s
