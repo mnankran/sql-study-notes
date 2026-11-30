@@ -19,7 +19,7 @@ Queries I write while studying SQL, each one documented with the problem it solv
 | 002 | [Running Total for Different Genders](exercises/002-running-total-for-different-genders.md) | Running Totals | Solved | 2026-11-30 |
 | 003 | [Annual Host Growth Rate (YoY)](exercises/003-annual-host-growth-rate.md) | MoM & YoY Growth | Solved | 2026-11-30 |
 | 003.1 | [Annual Host Growth Rate (YoY), calendar-year variant](exercises/003.1-annual-host-growth-rate-calendar-year.md) | MoM & YoY Growth | Solved | 2026-11-30 |
-| 004 | [Consecutive Login Days (3+ Streaks)](exercises/004-consecutive-login-streaks.md) | Gaps and Islands | Not solved | — |
+| 004 | [Consecutive Login Days (3+ Streaks)](exercises/004-consecutive-login-streaks.md) | Gaps and Islands | Solved | 2026-11-30 |
 | 005 | [Event Sessionization with Time Gaps](exercises/005-event-sessionization-time-gaps.md) | Sessionization | Not solved | — |
 | 006 | [Product Usage Funnel Analysis](exercises/006-product-usage-funnel-analysis.md) | Funnel Analysis | Not solved | — |
 | 007 | [Monthly Cohort Retention Analysis](exercises/007-monthly-cohort-retention.md) | Retention Cohorts | Not solved | — |
