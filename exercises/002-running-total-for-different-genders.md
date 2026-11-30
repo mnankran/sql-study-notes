@@ -76,18 +76,9 @@ ORDER BY gender, day, ctid;
 ## How it works
 
 1. **`PARTITION BY gender`** restarts the sum for each gender.
-2. **`ORDER BY day, ctid`** orders the rows by day and breaks ties with `ctid`. The table has no column for the input order (no id, no timestamp), so I used `ctid`, the PostgreSQL system column with the physical position of each row. Rows inserted earlier come first.
-3. **`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`** sums from the first row of the window up to the current row, counting each row as its own step.
+2. **`ORDER BY day, ctid`** orders the rows by day and breaks ties with `ctid`, so scores on the same day keep the input order (see Notes).
+3. **`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`** sums from the first row of the window up to the current row, one row at a time (see Notes).
 4. **The final `ORDER BY`** returns the rows in the order the problem asks for.
-
-### Why `ROWS` matters
-
-With `ORDER BY` inside `OVER`, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. `RANGE` treats rows with the same ordering value as peers and adds them together, so both day-1 rows of gender M would show 27. `ROWS` counts physical rows, so Bob's row shows 15 and Charlie's row shows 27.
-
-| Frame | M, day 1 (Bob) | M, day 1 (Charlie) |
-|---|---|---|
-| `RANGE` (default) | 27 | 27 |
-| `ROWS` | 15 | 27 |
 
 ## Result
 
@@ -104,6 +95,21 @@ Output for the example input, matching the expected output:
 | M | 2 | 45 |
 | M | 3 | 67 |
 
+## Notes
+
+### 1. `ROWS` vs `RANGE` when the window's ORDER BY has ties
+
+Use `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` when rows can tie on the window's `ORDER BY`, such as two scores on the same day. When the window has an `ORDER BY` and no frame is specified, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. `RANGE` treats tied rows as peers and sums them together, so each tied row gets the same total. `ROWS` adds one row at a time.
+
+| Frame | M, day 1 (Bob) | M, day 1 (Charlie) |
+|---|---|---|
+| `RANGE` (default) | 27 | 27 |
+| `ROWS` | 15 | 27 |
+
+### 2. `ctid` is a PostgreSQL workaround
+
+`ctid` is a hidden system column in PostgreSQL that stores the physical location of each row. I used it as a workaround to keep the insertion order, because the table has no column that records it. It only exists in PostgreSQL, and it is not a reliable order: it can change after an `UPDATE` or `VACUUM FULL`. In an interview, I would ask whether there is a column that defines the order, such as an id or a timestamp. If there isn't one, I would state my assumption before using a workaround.
+
 ## Mistakes I made
 
 - **No final `ORDER BY`:** my first version ended at `FROM scores`. The output came in the right order because the window function had already sorted the rows, but SQL does not guarantee the output order without an `ORDER BY`, and the problem asks for gender and day. Fixed by adding `ORDER BY gender, day, ctid`.
@@ -111,8 +117,6 @@ Output for the example input, matching the expected output:
 ## What I learned
 
 - A running total is `SUM() OVER (PARTITION BY ... ORDER BY ...)`.
-- When the ORDER BY of the window has ties, `RANGE` (the default frame) adds the tied rows together; `ROWS` adds them one at a time.
-- `ctid` keeps the physical insertion order in PostgreSQL, but it only exists there, and it changes after `UPDATE` or `VACUUM FULL`. In real tables, order by a stable column such as an id or a timestamp.
 - The order of the window and the order of the output are separate: the final result still needs its own `ORDER BY`.
 
 ## References

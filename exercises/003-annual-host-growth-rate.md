@@ -65,6 +65,10 @@ _To fill after solving._
 
 _To fill after solving._
 
+## Notes
+
+_To fill after solving, only if there is something important to know._
+
 ## Mistakes I made
 
 _To fill after solving._

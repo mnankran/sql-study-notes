@@ -36,6 +36,6 @@ Queries I write while studying SQL, each one documented with the problem it solv
 
 ## How each note is organized
 
-Every note follows [TEMPLATE.md](TEMPLATE.md): source, question, data, approach, query, how it works, result, cost (for BigQuery), mistakes I made and what I learned.
+Every note follows [TEMPLATE.md](TEMPLATE.md): source, question, data, approach, query, how it works, result, notes (important observations, when there are any), cost (for BigQuery), mistakes I made and what I learned.
 
 The exercises in `exercises/` come from interview practice platforms, mainly the 12 SQL patterns from Darshil Parmar's video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM), practiced on [DataVidhya](https://datavidhya.com). Each note links to the original problem.
