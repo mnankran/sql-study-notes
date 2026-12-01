@@ -1,8 +1,8 @@
 # 002 · Find Customer Referee
 
-**Pattern:** Select · **Topic:** to fill after solving · **Platform:** LeetCode · **Status:** Not solved · **Date:** —
+**Pattern:** Select · **Topic:** Filtering · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-11-30
 
-**Source:** [LeetCode 584: Find Customer Referee](https://leetcode.com/problems/find-customer-referee/), section "Select" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. LeetCode runs it in MySQL.
+**Source:** [LeetCode 584: Find Customer Referee](https://leetcode.com/problems/find-customer-referee/), section "Select" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 
 ## Question
 
@@ -48,33 +48,60 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Keep the customers referred by anyone other than customer 2.
+2. Also keep the customers with no referrer, whose `referee_id` is NULL.
+3. Return their names.
 
 ## Query
 
 ```sql
--- my solution
+SELECT
+    name
+FROM Customer
+WHERE
+    referee_id != 2
+    OR referee_id IS NULL;
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`referee_id != 2`** keeps the customers referred by someone other than customer 2. It does not keep the rows where `referee_id` is NULL (see Notes).
+2. **`OR referee_id IS NULL`** adds the customers who were not referred by anyone.
+3. **`SELECT name`** returns only the name, in any order.
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| name |
+|---|
+| Will |
+| Jane |
+| Bill |
+| Zack |
 
 ## Notes
 
-_To fill after solving, only if there is something important to know._
+### 1. A comparison with NULL is never true
+
+NULL means "unknown", so `NULL != 2` is not true or false: it is unknown, and `WHERE` only keeps rows where the condition is true. Without `OR referee_id IS NULL`, the customers with no referrer disappear:
+
+| Filter | Result |
+|---|---|
+| `referee_id != 2` | Zack |
+| `referee_id != 2 OR referee_id IS NULL` | Will, Jane, Bill, Zack |
+
+To test for NULL, always use `IS NULL` or `IS NOT NULL`. `referee_id = NULL` is never true either. Another way to write this filter is `COALESCE(referee_id, 0) != 2`, which replaces NULL with 0 before comparing.
+
+`!=` and `<>` mean the same thing in MySQL, PostgreSQL, SQLite and BigQuery. `<>` is the SQL standard.
 
 ## Mistakes I made
 
-_To fill after solving._
+_None._
 
 ## What I learned
 
-_To fill after solving._
+- Before filtering with `!=`, check whether the column can be NULL: those rows need `IS NULL`.
 
 ## References
 
