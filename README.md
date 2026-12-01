@@ -40,6 +40,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 
 | Exercise | Platform | Pattern | Date solved |
 |---|---|---|---|
+| [005 · Invalid Tweets](leetcode/005-invalid-tweets.md) | LeetCode | Select | 2026-12-01 |
 | [001 · Extract the domain from a URL](ga4/001-extract-domain-from-url.md) | Own question | — | 2026-11-23 |
 
 ### Window functions
@@ -52,7 +53,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 45 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 44 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -92,7 +93,7 @@ Solved problems I still need to go back to.
 | 002 | [Find Customer Referee](leetcode/002-find-customer-referee.md) | Select | Filtering | Solved | 2026-11-30 |
 | 003 | [Big Countries](leetcode/003-big-countries.md) | Select | Filtering | Solved | 2026-12-01 |
 | 004 | [Article Views I](leetcode/004-article-views-i.md) | Select | Query Basics | Solved | 2026-12-01 |
-| 005 | [Invalid Tweets](leetcode/005-invalid-tweets.md) | Select | — | Not solved | — |
+| 005 | [Invalid Tweets](leetcode/005-invalid-tweets.md) | Select | Text functions | Solved | 2026-12-01 |
 | 006 | [Replace Employee ID With The Unique Identifier](leetcode/006-replace-employee-id-with-the-unique-identifier.md) | Basic Joins | — | Not solved | — |
 | 007 | [Product Sales Analysis I](leetcode/007-product-sales-analysis-i.md) | Basic Joins | — | Not solved | — |
 | 008 | [Customer Who Visited but Did Not Make Any Transactions](leetcode/008-customer-who-visited-but-did-not-make-any-transactions.md) | Basic Joins | — | Not solved | — |
