@@ -1,8 +1,8 @@
 # 003 · Big Countries
 
-**Pattern:** Select · **Topic:** to fill after solving · **Platform:** LeetCode · **Status:** Not solved · **Date:** —
+**Pattern:** Select · **Topic:** Filtering · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-12-01
 
-**Source:** [LeetCode 595: Big Countries](https://leetcode.com/problems/big-countries/), section "Select" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. LeetCode runs it in MySQL.
+**Source:** [LeetCode 595: Big Countries](https://leetcode.com/problems/big-countries/), section "Select" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 
 ## Question
 
@@ -47,33 +47,56 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Keep the countries with an area of at least 3,000,000 or a population of at least 25,000,000.
+2. Return their name, population and area.
 
 ## Query
 
 ```sql
--- my solution
+SELECT
+    name, population, area
+FROM World
+WHERE
+    area >= 3000000
+    OR population >= 25000000;
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`area >= 3000000`** keeps the countries with a big area. "At least" includes the limit, so the operator is `>=`, not `>`.
+2. **`OR population >= 25000000`** also keeps the countries with a big population. `OR` returns a row when at least one condition is true, so a country that meets both appears only once.
+3. **`SELECT name, population, area`** returns the columns in the order the problem asks for.
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| name | population | area |
+|---|---|---|
+| Afghanistan | 25500100 | 652230 |
+| Algeria | 37100000 | 2381741 |
 
 ## Notes
 
-_To fill after solving, only if there is something important to know._
+### 1. `OR` vs `UNION` (a common follow-up)
+
+The same result can be written with `UNION`:
+
+```sql
+SELECT name, population, area FROM World WHERE area >= 3000000
+UNION
+SELECT name, population, area FROM World WHERE population >= 25000000;
+```
+
+`UNION` removes the duplicates, so a country that meets both conditions still appears once (`UNION ALL` would repeat it). In MySQL, if `area` and `population` each have their own index, an `OR` across the two columns can lead to a full table scan, while each half of the `UNION` can use its own index. On a small table, `OR` is simpler and fast enough.
 
 ## Mistakes I made
 
-_To fill after solving._
+_None._
 
 ## What I learned
 
-_To fill after solving._
+- "At least" means `>=`; "more than" means `>`.
 
 ## References
 
