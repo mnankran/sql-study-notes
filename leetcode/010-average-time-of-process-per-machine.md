@@ -1,6 +1,6 @@
 # 010 · Average Time of Process per Machine
 
-**Pattern:** Basic Joins · **Topic:** Subqueries & CTEs · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-12-01
+**Pattern:** Basic Joins · **Topic:** Subqueries & CTEs · **Platform:** LeetCode · **Status:** Solved, to review · **Date:** 2026-12-01
 
 **Source:** [LeetCode 1661: Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 

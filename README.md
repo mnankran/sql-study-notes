@@ -73,6 +73,7 @@ Solved problems I still need to go back to.
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | Window functions |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Window functions |
 | [009 · Rising Temperature](leetcode/009-rising-temperature.md) | LeetCode | Joins |
+| [010 · Average Time of Process per Machine](leetcode/010-average-time-of-process-per-machine.md) | LeetCode | Subqueries & CTEs |
 
 ## Index by folder
 
@@ -107,7 +108,7 @@ Solved problems I still need to go back to.
 | 007 | [Product Sales Analysis I](leetcode/007-product-sales-analysis-i.md) | Basic Joins | Joins | Solved | 2026-12-01 |
 | 008 | [Customer Who Visited but Did Not Make Any Transactions](leetcode/008-customer-who-visited-but-did-not-make-any-transactions.md) | Basic Joins | Joins | Solved | 2026-12-01 |
 | 009 | [Rising Temperature](leetcode/009-rising-temperature.md) | Basic Joins | Joins | Solved, to review | 2026-11-30 |
-| 010 | [Average Time of Process per Machine](leetcode/010-average-time-of-process-per-machine.md) | Basic Joins | Subqueries & CTEs | Solved | 2026-12-01 |
+| 010 | [Average Time of Process per Machine](leetcode/010-average-time-of-process-per-machine.md) | Basic Joins | Subqueries & CTEs | Solved, to review | 2026-12-01 |
 | 011 | [Employee Bonus](leetcode/011-employee-bonus.md) | Basic Joins | — | Not solved | — |
 | 012 | [Students and Examinations](leetcode/012-students-and-examinations.md) | Basic Joins | — | Not solved | — |
 | 013 | [Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | Basic Joins | — | Not solved | — |
