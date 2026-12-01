@@ -1,6 +1,6 @@
 # 009 · Rising Temperature
 
-**Pattern:** Basic Joins · **Topic:** Joins · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-11-30
+**Pattern:** Basic Joins · **Topic:** Joins · **Platform:** LeetCode · **Status:** Solved, to review · **Date:** 2026-11-30
 
 **Source:** [LeetCode 197: Rising Temperature](https://leetcode.com/problems/rising-temperature/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 

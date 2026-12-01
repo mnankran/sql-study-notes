@@ -1,6 +1,6 @@
 # 004 · Consecutive Login Days (3+ Streaks)
 
-**Pattern:** Gaps and Islands · **Topic:** Window functions · **Platform:** DataVidhya · **Status:** Solved · **Date:** 2026-11-30
+**Pattern:** Gaps and Islands · **Topic:** Window functions · **Platform:** DataVidhya · **Status:** Solved, to review · **Date:** 2026-11-30
 
 **Source:** [DataVidhya: Consecutive Login Days (3+ Streaks)](https://datavidhya.com/coding-problems/questionDetails/question/window-functions-consecutive-login-streaks/) · Pattern 4 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=828s) (Darshil Parmar)
 

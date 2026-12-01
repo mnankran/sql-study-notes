@@ -40,6 +40,16 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 
 **Not solved yet:** 8 in DataVidhya, 49 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
+## To review
+
+Solved problems I still need to go back to.
+
+| Exercise | Platform | Topic |
+|---|---|---|
+| [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | Window functions |
+| [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Window functions |
+| [009 · Rising Temperature](leetcode/009-rising-temperature.md) | LeetCode | Joins |
+
 ## Index by folder
 
 ### DataVidhya
@@ -49,8 +59,8 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | 001 | [Duplicate Record Identification](datavidhya/001-duplicate-record-identification.md) | Deduplication | Window functions | Solved | 2026-11-30 |
 | 002 | [Running Total for Different Genders](datavidhya/002-running-total-for-different-genders.md) | Running Totals | Window functions | Solved | 2026-11-30 |
 | 003 | [Annual Host Growth Rate (YoY)](datavidhya/003-annual-host-growth-rate.md) | MoM & YoY Growth | Window functions | Solved | 2026-11-30 |
-| 003.1 | [Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | MoM & YoY Growth | Window functions | Solved | 2026-11-30 |
-| 004 | [Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | Gaps and Islands | Window functions | Solved | 2026-11-30 |
+| 003.1 | [Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | MoM & YoY Growth | Window functions | Solved, to review | 2026-11-30 |
+| 004 | [Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | Gaps and Islands | Window functions | Solved, to review | 2026-11-30 |
 | 005 | [Event Sessionization with Time Gaps](datavidhya/005-event-sessionization-time-gaps.md) | Sessionization | — | Not solved | — |
 | 006 | [Product Usage Funnel Analysis](datavidhya/006-product-usage-funnel-analysis.md) | Funnel Analysis | — | Not solved | — |
 | 007 | [Monthly Cohort Retention Analysis](datavidhya/007-monthly-cohort-retention.md) | Retention Cohorts | — | Not solved | — |
@@ -72,7 +82,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | 006 | [Replace Employee ID With The Unique Identifier](leetcode/006-replace-employee-id-with-the-unique-identifier.md) | Basic Joins | — | Not solved | — |
 | 007 | [Product Sales Analysis I](leetcode/007-product-sales-analysis-i.md) | Basic Joins | — | Not solved | — |
 | 008 | [Customer Who Visited but Did Not Make Any Transactions](leetcode/008-customer-who-visited-but-did-not-make-any-transactions.md) | Basic Joins | — | Not solved | — |
-| 009 | [Rising Temperature](leetcode/009-rising-temperature.md) | Basic Joins | Joins | Solved | 2026-11-30 |
+| 009 | [Rising Temperature](leetcode/009-rising-temperature.md) | Basic Joins | Joins | Solved, to review | 2026-11-30 |
 | 010 | [Average Time of Process per Machine](leetcode/010-average-time-of-process-per-machine.md) | Basic Joins | — | Not solved | — |
 | 011 | [Employee Bonus](leetcode/011-employee-bonus.md) | Basic Joins | — | Not solved | — |
 | 012 | [Students and Examinations](leetcode/012-students-and-examinations.md) | Basic Joins | — | Not solved | — |
@@ -123,7 +133,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 
 ## How each note is organized
 
-Every note follows [TEMPLATE.md](TEMPLATE.md). The header shows the pattern, the topic (the main type of SQL function used), the platform the problem comes from, the status and the date solved. Then come the source, question, data, approach, query, how it works, result, notes (important observations, when there are any), cost (for BigQuery), mistakes I made and what I learned.
+Every note follows [TEMPLATE.md](TEMPLATE.md). The header shows the pattern, the topic (the main type of SQL function used), the platform the problem comes from, the status (Not solved, Solved, or Solved, to review) and the date solved. Then come the source, question, data, approach, query, how it works, result, notes (important observations, when there are any), cost (for BigQuery), mistakes I made and what I learned.
 
 A variant of an exercise keeps the original number plus a decimal (003.1, 003.2...), so it sits right after the original. It changes one part of the question and links back to it.
 
