@@ -1,4 +1,4 @@
-# 013 · Rising Temperature
+# 001 · Rising Temperature
 
 **Pattern:** Self-Joins · **Topic:** Joins · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-11-30
 
@@ -86,7 +86,7 @@ Only three pairs are one day apart: (2, 1), (3, 2) and (4, 3). Day 3 (20) is col
 | 1 | 2015-01-01 | 10 | — | not returned | not returned |
 | 2 | 2015-01-03 | 20 | 10 (Jan 1) | **returned** | **not returned** |
 
-The self-join with `DATEDIFF = 1` finds no pair for Jan 3, because Jan 2 does not exist. Same idea as the difference between [003](003-annual-host-growth-rate.md) (previous available year) and [003.1](003.1-annual-host-growth-rate-calendar-year.md) (previous calendar year).
+The self-join with `DATEDIFF = 1` finds no pair for Jan 3, because Jan 2 does not exist. Same idea as the difference between DataVidhya [003](../datavidhya/003-annual-host-growth-rate.md) (previous available year) and [003.1](../datavidhya/003.1-annual-host-growth-rate-calendar-year.md) (previous calendar year).
 
 `LAG` also works if it checks the previous row's date too:
 

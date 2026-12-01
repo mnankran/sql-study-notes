@@ -1,6 +1,6 @@
-# NNN · Title (use the official name when the exercise comes from a platform)
+# NNN · Title (use the official name when the exercise comes from a platform; numbering is separate in each folder)
 
-**Pattern:** · **Topic:** · **Platform:** DataVidhya / LeetCode / Own question · **Status:** Not solved / Solved · **Date:** YYYY-MM-DD (day solved)
+**Pattern:** · **Topic:** · **Platform:** DataVidhya / LeetCode / Own question (add "(my variant)" for a variant) · **Status:** Not solved / Solved · **Date:** YYYY-MM-DD (day solved)
 
 **Source:** link to the problem (platform, video, course), or "my own question"
 
