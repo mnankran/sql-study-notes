@@ -1,8 +1,8 @@
 # 004 · Article Views I
 
-**Pattern:** Select · **Topic:** to fill after solving · **Platform:** LeetCode · **Status:** Not solved · **Date:** —
+**Pattern:** Select · **Topic:** Query Basics · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-12-01
 
-**Source:** [LeetCode 1148: Article Views I](https://leetcode.com/problems/article-views-i/), section "Select" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. LeetCode runs it in MySQL.
+**Source:** [LeetCode 1148: Article Views I](https://leetcode.com/problems/article-views-i/), section "Select" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 
 ## Question
 
@@ -49,33 +49,61 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Keep the views where the author is also the viewer.
+2. Return each of those authors once, ordered by id.
 
 ## Query
 
 ```sql
--- my solution
+SELECT DISTINCT
+    author_id AS id
+FROM Views
+WHERE
+    author_id = viewer_id
+ORDER BY id;
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`WHERE author_id = viewer_id`** keeps the views where the author read their own article.
+2. **`DISTINCT`** returns each author once, even if they read their own articles several times (see Notes).
+3. **`AS id`** renames the column to the name the problem asks for.
+4. **`ORDER BY id`** sorts the authors in ascending order. It can use the alias `id` (see Notes).
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| id |
+|---|
+| 4 |
+| 7 |
 
 ## Notes
 
-_To fill after solving, only if there is something important to know._
+### 1. Why `DISTINCT` is needed
+
+The table has no primary key and repeats rows: author 4 viewed article 3 twice on the same day. Without `DISTINCT`, author 4 appears twice:
+
+| Query | Result |
+|---|---|
+| without `DISTINCT` | 4, 4, 7 |
+| with `DISTINCT` | 4, 7 |
+
+`DISTINCT` applies to the whole row of the `SELECT`, not only the first column. Here the row has a single column, so it removes repeated ids. Writing it on the `SELECT` line makes that clear.
+
+### 2. `ORDER BY` can use an alias, `WHERE` cannot
+
+SQL runs the clauses in this order: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY`. The alias `id` is created in `SELECT`, so `ORDER BY` already knows it, but `WHERE` runs before and does not. `WHERE id = viewer_id` would fail; `WHERE author_id = viewer_id` works.
 
 ## Mistakes I made
 
-_To fill after solving._
+_None._
 
 ## What I learned
 
-_To fill after solving._
+- When a table can have repeated rows, check whether the output needs `DISTINCT`.
+- An alias created in `SELECT` can be used in `ORDER BY`, but not in `WHERE`.
 
 ## References
 
