@@ -1,8 +1,8 @@
 # 011 · Employee Bonus
 
-**Pattern:** Basic Joins · **Topic:** to fill after solving · **Platform:** LeetCode · **Status:** Not solved · **Date:** —
+**Pattern:** Basic Joins · **Topic:** Joins · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-12-01
 
-**Source:** [LeetCode 577: Employee Bonus](https://leetcode.com/problems/employee-bonus/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. LeetCode runs it in MySQL.
+**Source:** [LeetCode 577: Employee Bonus](https://leetcode.com/problems/employee-bonus/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 
 ## Question
 
@@ -58,33 +58,59 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Keep every employee, with or without a bonus.
+2. Keep only the employees whose bonus is under 1000 or who have no bonus.
 
 ## Query
 
 ```sql
--- my solution
+-- -> LEFT JOIN: keep every employee, with or without a bonus
+-- -> WHERE: keep the bonuses under 1000 and the employees with no bonus
+SELECT
+    e.name,
+    b.bonus
+FROM Employee AS e
+LEFT JOIN Bonus AS b
+    USING (empId)
+WHERE
+    b.bonus < 1000
+    OR b.bonus IS NULL;
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`LEFT JOIN Bonus USING (empId)`** keeps every employee. An employee with no bonus gets NULL in `b.bonus`.
+2. **`b.bonus < 1000`** keeps the employees with a bonus under 1000.
+3. **`OR b.bonus IS NULL`** also keeps the employees with no bonus (see Notes).
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| name | bonus |
+|---|---|
+| Brad | NULL |
+| John | NULL |
+| Dan | 500 |
 
 ## Notes
 
-_To fill after solving, only if there is something important to know._
+### 1. `NULL < 1000` is not true
+
+A comparison with NULL returns unknown, and `WHERE` keeps only the rows where the condition is true. With only `WHERE b.bonus < 1000`, Brad and John (no bonus) are dropped and the query returns just Dan. The `OR b.bonus IS NULL` brings them back.
+
+### 2. The filter goes in the `WHERE`, not in the `ON`
+
+With a `LEFT JOIN`, a condition in the `ON` only decides which bonus rows match; it never removes an employee. Writing `ON e.empId = b.empId AND b.bonus < 1000` keeps Thomas too: his 2000 bonus does not match, so he comes back with `bonus` NULL, and the result has 4 rows instead of 3. To remove rows from the result, the filter has to be in the `WHERE`.
 
 ## Mistakes I made
 
-_To fill after solving._
+_None._
 
 ## What I learned
 
-_To fill after solving._
+- After a `LEFT JOIN`, rows with no match have NULL in the right table's columns, and a comparison like `< 1000` never keeps them: add `OR ... IS NULL` to include them.
+- With a `LEFT JOIN`, a filter in the `ON` changes which rows match, while a filter in the `WHERE` changes which rows are returned.
 
 ## References
 
