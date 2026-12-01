@@ -1,6 +1,6 @@
 # 001 · Duplicate Record Identification
 
-**Pattern:** Deduplication · **Topic:** Window functions · **Status:** Solved · **Date:** 2026-11-30
+**Pattern:** Deduplication · **Topic:** Window functions · **Platform:** DataVidhya · **Status:** Solved · **Date:** 2026-11-30
 
 **Source:** [DataVidhya: Duplicate Record Identification and Removal](https://datavidhya.com/coding-problems/questionDetails/question/duplicate-record-identification/) · Pattern 1 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=34s) (Darshil Parmar)
 

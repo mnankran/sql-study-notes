@@ -1,6 +1,6 @@
 # 006 · Product Usage Funnel Analysis
 
-**Pattern:** Funnel Analysis · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Funnel Analysis · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: Product Usage Funnel Analysis](https://datavidhya.com/coding-problems/questionDetails/question/product-usage-funnel-analysis/) · Pattern 6 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=1393s) (Darshil Parmar)
 

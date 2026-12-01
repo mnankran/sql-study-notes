@@ -1,6 +1,6 @@
 # 011 · All People Report to the Given Manager
 
-**Pattern:** Hierarchy Traversal · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Hierarchy Traversal · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: All People Report to the Given Manager](https://datavidhya.com/coding-problems/questionDetails/question/all-people-report-to-the-given-manager/) · Pattern 11 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=2676s) (Darshil Parmar)
 

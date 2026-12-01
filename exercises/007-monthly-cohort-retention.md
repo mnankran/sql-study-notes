@@ -1,6 +1,6 @@
 # 007 · Monthly Cohort Retention Analysis
 
-**Pattern:** Retention Cohorts · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Retention Cohorts · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: Monthly Cohort Retention Analysis](https://datavidhya.com/coding-problems/questionDetails/question/monthly-cohort-retention/) · Pattern 7 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=1686s) (Darshil Parmar)
 

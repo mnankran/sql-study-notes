@@ -1,6 +1,6 @@
 # 003 · Annual Host Growth Rate (YoY)
 
-**Pattern:** MoM & YoY Growth · **Topic:** Window functions · **Status:** Solved · **Date:** 2026-11-30
+**Pattern:** MoM & YoY Growth · **Topic:** Window functions · **Platform:** DataVidhya · **Status:** Solved · **Date:** 2026-11-30
 
 **Source:** [DataVidhya: Annual Host Growth Rate (YoY)](https://datavidhya.com/coding-problems/questionDetails/question/window-functions-annual-host-growth-rate/) · Pattern 3 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=567s) (Darshil Parmar)
 

@@ -1,6 +1,6 @@
 # 002 · Running Total for Different Genders
 
-**Pattern:** Running Totals · **Topic:** Window functions · **Status:** Solved · **Date:** 2026-11-30
+**Pattern:** Running Totals · **Topic:** Window functions · **Platform:** DataVidhya · **Status:** Solved · **Date:** 2026-11-30
 
 **Source:** [DataVidhya: Running Total for Different Genders](https://datavidhya.com/coding-problems/questionDetails/question/running-total-for-different-genders/) · Pattern 2 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=312s) (Darshil Parmar)
 

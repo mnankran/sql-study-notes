@@ -1,6 +1,6 @@
 # 009 · Pivot Sales by Region
 
-**Pattern:** Pivot / Cross-tab · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Pivot / Cross-tab · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: Pivot Sales by Region](https://datavidhya.com/coding-problems/questionDetails/question/pivoting-sales-by-region/) · Pattern 9 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=2216s) (Darshil Parmar)
 

@@ -1,6 +1,6 @@
 # 012 · 7-Day Restaurant Moving Average
 
-**Pattern:** Moving Averages · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Moving Averages · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: 7-Day Restaurant Moving Average](https://datavidhya.com/coding-problems/questionDetails/question/window-functions-7day-restaurant-moving-avg/) · Pattern 12 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=2926s) (Darshil Parmar)
 

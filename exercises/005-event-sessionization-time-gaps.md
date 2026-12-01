@@ -1,6 +1,6 @@
 # 005 · Event Sessionization with Time Gaps
 
-**Pattern:** Sessionization · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Sessionization · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: Event Sessionization with Time Gaps](https://datavidhya.com/coding-problems/questionDetails/question/event-sessionization-time-gaps/) · Pattern 5 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=1084s) (Darshil Parmar)
 

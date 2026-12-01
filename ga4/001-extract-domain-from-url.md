@@ -1,6 +1,6 @@
 # 001 · Extract the domain from a URL
 
-**Topic:** Text functions · **Status:** Solved · **Date:** 2026-11-23
+**Topic:** Text functions · **Platform:** Own question · **Status:** Solved · **Date:** 2026-11-23
 
 **Source:** my own question while exploring the GA4 sample dataset
 

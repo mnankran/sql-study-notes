@@ -1,6 +1,6 @@
 # 010 · Employees Earning More Than Their Manager
 
-**Pattern:** Self-Joins · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Self-Joins · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: Employees Earning More Than Their Manager](https://datavidhya.com/coding-problems/questionDetails/question/joins-employees-earning-more-than-manager/) · Pattern 10 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=2437s) (Darshil Parmar)
 

@@ -1,6 +1,6 @@
 # NNN · Title (use the official name when the exercise comes from a platform)
 
-**Pattern:** · **Topic:** · **Status:** Not solved / Solved · **Date:** YYYY-MM-DD (day solved)
+**Pattern:** · **Topic:** · **Platform:** DataVidhya / LeetCode / Own question · **Status:** Not solved / Solved · **Date:** YYYY-MM-DD (day solved)
 
 **Source:** link to the problem (platform, video, course), or "my own question"
 

@@ -1,6 +1,6 @@
 # 008 · Get Top N Records per Group
 
-**Pattern:** Top-N per Group · **Topic:** to fill after solving · **Status:** Not solved · **Date:** —
+**Pattern:** Top-N per Group · **Topic:** to fill after solving · **Platform:** DataVidhya · **Status:** Not solved · **Date:** —
 
 **Source:** [DataVidhya: Get Top N Records per Group](https://datavidhya.com/coding-problems/questionDetails/question/top-n-records-per-group/) · Pattern 8 of the video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM&t=1982s) (Darshil Parmar)
 
