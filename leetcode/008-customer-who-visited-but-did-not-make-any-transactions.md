@@ -1,8 +1,8 @@
 # 008 · Customer Who Visited but Did Not Make Any Transactions
 
-**Pattern:** Basic Joins · **Topic:** to fill after solving · **Platform:** LeetCode · **Status:** Not solved · **Date:** —
+**Pattern:** Basic Joins · **Topic:** Joins · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-12-01
 
-**Source:** [LeetCode 1581: Customer Who Visited but Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. LeetCode runs it in MySQL.
+**Source:** [LeetCode 1581: Customer Who Visited but Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 
 ## Question
 
@@ -64,33 +64,70 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Keep every visit, with or without a transaction.
+2. Keep only the visits that have no transaction.
+3. Count those visits per customer.
 
 ## Query
 
 ```sql
--- my solution
+-- -> LEFT JOIN: keep every visit, with or without a transaction
+-- -> WHERE: keep only the visits with no transaction
+-- -> GROUP BY: count those visits per customer
+SELECT
+    v.customer_id,
+    COUNT(v.visit_id) AS count_no_trans
+FROM Visits AS v
+LEFT JOIN Transactions AS t
+    USING (visit_id)
+WHERE t.transaction_id IS NULL
+GROUP BY v.customer_id;
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`LEFT JOIN Transactions USING (visit_id)`** keeps every visit. A visit with no transaction gets NULL in the columns of `Transactions`.
+2. **`WHERE t.transaction_id IS NULL`** keeps only those visits with no transaction (see Notes).
+3. **`GROUP BY v.customer_id`** makes one row per customer, and **`COUNT(v.visit_id)`** counts their visits with no transaction.
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| customer_id | count_no_trans |
+|---|---|
+| 54 | 2 |
+| 30 | 1 |
+| 96 | 1 |
 
 ## Notes
 
-_To fill after solving, only if there is something important to know._
+### 1. `LEFT JOIN` + `IS NULL` finds the rows with no match
+
+This pattern is called an anti-join: it returns the rows of the left table that have no match in the right table. The filter has to use a column that is never NULL in the right table, such as its primary key (`transaction_id`). Then a NULL can only mean "no match".
+
+The same visits can be found with `NOT IN` or `NOT EXISTS`:
+
+```sql
+SELECT customer_id, COUNT(visit_id) AS count_no_trans
+FROM Visits
+WHERE visit_id NOT IN (SELECT visit_id FROM Transactions)
+GROUP BY customer_id;
+```
+
+`NOT IN` returns nothing if the subquery has a NULL, so `NOT EXISTS` or the `LEFT JOIN` is safer when the column can be NULL.
+
+### 2. `DISTINCT` is not needed with `GROUP BY`
+
+My first version had `SELECT DISTINCT v.customer_id, ...`. `GROUP BY v.customer_id` already returns one row per customer, so `DISTINCT` changes nothing: both versions return the same result. I removed it to keep the query clean.
 
 ## Mistakes I made
 
-_To fill after solving._
+_None._
 
 ## What I learned
 
-_To fill after solving._
+- To find rows with no match in another table, use `LEFT JOIN` and filter the right table's key with `IS NULL`.
 
 ## References
 
