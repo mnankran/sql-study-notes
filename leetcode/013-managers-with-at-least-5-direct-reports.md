@@ -62,9 +62,7 @@ They differ in step 2: Solution 1 filters the counts with `HAVING`, in the same 
 ```sql
 -- -> count_managerid: managers with 5 or more direct reports
 WITH count_managerid AS (
-    SELECT
-        managerId,
-        COUNT(managerId) AS count_managerid
+    SELECT managerId
     FROM Employee
     GROUP BY managerId
     HAVING COUNT(managerId) >= 5
@@ -110,7 +108,7 @@ JOIN managerid_5 AS m
 ### Solution 1
 
 1. **`GROUP BY managerId`** with **`COUNT(managerId)`** counts the direct reports of each manager. In the example, manager 101 has 5.
-2. **`HAVING COUNT(managerId) >= 5`** keeps only the managers whose count is 5 or more, right after the grouping (see Notes).
+2. **`HAVING COUNT(managerId) >= 5`** keeps only the managers whose count is 5 or more, right after the grouping (see Notes). The `SELECT` returns only `managerId`: `HAVING` can use `COUNT` without the count being a column of the result.
 
 ### Solution 2
 
