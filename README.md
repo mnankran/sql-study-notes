@@ -22,6 +22,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 |---|---|---|---|
 | [013 · Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | LeetCode | Basic Joins | 2026-12-01 |
 | [014 · Confirmation Rate](leetcode/014-confirmation-rate.md) | LeetCode | Basic Joins | 2026-12-01 |
+| [016 · Average Selling Price](leetcode/016-average-selling-price.md) | LeetCode | Basic Aggregate Functions | 2026-12-01 |
 
 ### Filtering
 
@@ -72,7 +73,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 35 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 34 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -125,7 +126,7 @@ Solved problems I still need to go back to.
 | 013 | [Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | Basic Joins | Aggregation | Solved | 2026-12-01 |
 | 014 | [Confirmation Rate](leetcode/014-confirmation-rate.md) | Basic Joins | Aggregation | Solved | 2026-12-01 |
 | 015 | [Not Boring Movies](leetcode/015-not-boring-movies.md) | Basic Aggregate Functions | Filtering | Solved | 2026-12-01 |
-| 016 | [Average Selling Price](leetcode/016-average-selling-price.md) | Basic Aggregate Functions | — | Not solved | — |
+| 016 | [Average Selling Price](leetcode/016-average-selling-price.md) | Basic Aggregate Functions | Aggregation | Solved | 2026-12-01 |
 | 017 | [Project Employees I](leetcode/017-project-employees-i.md) | Basic Aggregate Functions | — | Not solved | — |
 | 018 | [Percentage of Users Attended a Contest](leetcode/018-percentage-of-users-attended-a-contest.md) | Basic Aggregate Functions | — | Not solved | — |
 | 019 | [Queries Quality and Percentage](leetcode/019-queries-quality-and-percentage.md) | Basic Aggregate Functions | — | Not solved | — |
