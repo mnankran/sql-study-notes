@@ -1,8 +1,8 @@
 # 017 · Project Employees I
 
-**Pattern:** Basic Aggregate Functions · **Topic:** to fill after solving · **Platform:** LeetCode · **Status:** Not solved · **Date:** —
+**Pattern:** Basic Aggregate Functions · **Topic:** Aggregation · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-12-01
 
-**Source:** [LeetCode 1075: Project Employees I](https://leetcode.com/problems/project-employees-i/), section "Basic Aggregate Functions" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. LeetCode runs it in MySQL.
+**Source:** [LeetCode 1075: Project Employees I](https://leetcode.com/problems/project-employees-i/), section "Basic Aggregate Functions" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 
 ## Question
 
@@ -61,33 +61,52 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Attach each employee's years of experience to the projects they work on.
+2. Average those years per project and round to 2 decimals.
 
 ## Query
 
 ```sql
--- my solution
+-- -> JOIN: attach each employee's experience to their projects
+-- -> GROUP BY: average the experience of the employees of each project
+SELECT
+    p.project_id,
+    ROUND(AVG(e.experience_years), 2) AS average_years
+FROM Project AS p
+JOIN Employee AS e
+    USING (employee_id)
+GROUP BY p.project_id;
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`JOIN Employee USING (employee_id)`** adds the years of experience to each project-employee row. Khaled works on projects 1 and 2, so his 3 years appear in both.
+2. **`GROUP BY p.project_id`** makes one row per project, and **`AVG(e.experience_years)`** averages the years of its employees.
+3. **`ROUND(..., 2)`** rounds the average to 2 decimals (see Notes).
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| project_id | average_years |
+|---|---|
+| 1 | 2.00 |
+| 2 | 2.50 |
 
 ## Notes
 
-_To fill after solving, only if there is something important to know._
+### 1. `ROUND` is needed even when the example looks right
+
+In MySQL, `AVG` of an `INT` column returns a decimal with 4 places: 2.0000 and 2.5000 here. Those happen to match 2.00 and 2.50, but a project whose employees have 3, 2 and 2 years averages 7 / 3 = 2.3333, and the expected answer is 2.33. When the rules ask for rounding, add `ROUND`, even if the example output already looks right.
 
 ## Mistakes I made
 
-_To fill after solving._
+- **No rounding:** my first version returned `AVG(e.experience_years)` without `ROUND(..., 2)`. It matched the example, but not the rule (see Notes).
 
 ## What I learned
 
-_To fill after solving._
+- To average a value per group from another table, join the tables and use `AVG` with `GROUP BY`.
+- Check every rule of the problem, not only the example output: an answer can match the example and still miss a rule, such as the rounding.
 
 ## References
 
