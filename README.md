@@ -16,6 +16,12 @@ Each folder holds the problems from one source, with its own numbering.
 
 Every solved problem grouped by its topic (the main type of SQL function used), whatever the platform.
 
+### Aggregation
+
+| Exercise | Platform | Pattern | Date solved |
+|---|---|---|---|
+| [013 · Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | LeetCode | Basic Joins | 2026-12-01 |
+
 ### Filtering
 
 | Exercise | Platform | Pattern | Date solved |
@@ -64,7 +70,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 38 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 37 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -114,7 +120,7 @@ Solved problems I still need to go back to.
 | 010 | [Average Time of Process per Machine](leetcode/010-average-time-of-process-per-machine.md) | Basic Joins | Subqueries & CTEs | Solved, to review | 2026-12-01 |
 | 011 | [Employee Bonus](leetcode/011-employee-bonus.md) | Basic Joins | Joins | Solved | 2026-12-01 |
 | 012 | [Students and Examinations](leetcode/012-students-and-examinations.md) | Basic Joins | Joins | Solved, to review | 2026-12-01 |
-| 013 | [Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | Basic Joins | — | Not solved | — |
+| 013 | [Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | Basic Joins | Aggregation | Solved | 2026-12-01 |
 | 014 | [Confirmation Rate](leetcode/014-confirmation-rate.md) | Basic Joins | — | Not solved | — |
 | 015 | [Not Boring Movies](leetcode/015-not-boring-movies.md) | Basic Aggregate Functions | — | Not solved | — |
 | 016 | [Average Selling Price](leetcode/016-average-selling-price.md) | Basic Aggregate Functions | — | Not solved | — |
