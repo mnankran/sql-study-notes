@@ -47,11 +47,38 @@ Expected output:
 
 ## Approach
 
+Both solutions follow the same steps:
+
 1. Count the direct reports of each manager.
 2. Keep only the managers with 5 or more.
 3. Look up the name of each of those managers.
 
+They differ in step 2: Solution 1 filters the counts with `HAVING`, in the same CTE; Solution 2 filters them with `WHERE`, in a second CTE.
+
 ## Query
+
+### Solution 1: `HAVING`
+
+```sql
+-- -> count_managerid: managers with 5 or more direct reports
+WITH count_managerid AS (
+    SELECT
+        managerId,
+        COUNT(managerId) AS count_managerid
+    FROM Employee
+    GROUP BY managerId
+    HAVING COUNT(managerId) >= 5
+)
+
+-- -> JOIN: find the name of each of those managers by their id
+SELECT
+    e.name
+FROM Employee AS e
+JOIN count_managerid AS c
+    ON e.id = c.managerId;
+```
+
+### Solution 2: two CTEs
 
 ```sql
 -- -> count_managerid: number of direct reports per manager
@@ -80,13 +107,23 @@ JOIN managerid_5 AS m
 
 ## How it works
 
-1. **`count_managerid`** groups the employees by `managerId` and counts each group: the number of direct reports of each manager. In the example, manager 101 has 5.
-2. **`managerid_5`** keeps only the managers whose count is 5 or more. It is a separate step because the count only exists after the `GROUP BY` (see Notes).
-3. **`JOIN ... ON e.id = m.managerId`** matches each of those manager ids with the employee who has that `id`, which gives the manager's name.
+### Solution 1
+
+1. **`GROUP BY managerId`** with **`COUNT(managerId)`** counts the direct reports of each manager. In the example, manager 101 has 5.
+2. **`HAVING COUNT(managerId) >= 5`** keeps only the managers whose count is 5 or more, right after the grouping (see Notes).
+
+### Solution 2
+
+1. **`count_managerid`** counts the direct reports of each manager, as in Solution 1, but keeps every manager.
+2. **`managerid_5`** keeps only the managers whose count is 5 or more. It needs its own CTE because `WHERE` cannot filter a count in the same query as the `GROUP BY` (see Notes).
+
+### Both solutions
+
+1. **`JOIN ... ON e.id = <cte>.managerId`** matches each manager id that is left with the employee who has that `id`, which gives the manager's name.
 
 ## Result
 
-Output for the example input, matching the expected output:
+Both solutions return the same output for the example input, matching the expected output:
 
 | name |
 |---|
@@ -94,21 +131,9 @@ Output for the example input, matching the expected output:
 
 ## Notes
 
-### 1. `HAVING` filters the groups in the same query
+### 1. `WHERE` filters rows, `HAVING` filters groups
 
-`WHERE` runs before `GROUP BY`, so it cannot filter a count. That is why the filter needs its own CTE here. `HAVING` runs after `GROUP BY` and filters the groups directly, so the two CTEs can be one subquery:
-
-```sql
-SELECT e.name
-FROM Employee AS e
-JOIN (
-    SELECT managerId
-    FROM Employee
-    GROUP BY managerId
-    HAVING COUNT(*) >= 5
-) AS m
-    ON e.id = m.managerId;
-```
+`WHERE` runs before `GROUP BY`, so the count does not exist yet when it runs, and it cannot filter it. That is why Solution 2 needs a second CTE: there, the count is already a column, and `WHERE` can filter it. `HAVING` runs after `GROUP BY` and filters the groups directly, so Solution 1 does the same in one step. It is the usual way to filter an aggregate.
 
 ### 2. The match uses `id`, not `name`
 
@@ -123,7 +148,7 @@ _None._
 ## What I learned
 
 - To count rows per value of a column, `GROUP BY` that column and `COUNT`; here, the direct reports per manager.
-- `WHERE` cannot filter an aggregate: filter it in a later step (a CTE) or with `HAVING`.
+- `WHERE` filters rows before the grouping and `HAVING` filters groups after it: to filter a count, use `HAVING` (or a later step, such as a CTE).
 - When a column points to the `id` of the same table (`managerId` → `id`), a join on that pair turns the id into the row's other columns, such as the name.
 
 ## References
