@@ -1,8 +1,8 @@
 # 014 · Confirmation Rate
 
-**Pattern:** Basic Joins · **Topic:** to fill after solving · **Platform:** LeetCode · **Status:** Not solved · **Date:** —
+**Pattern:** Basic Joins · **Topic:** Aggregation · **Platform:** LeetCode · **Status:** Solved · **Date:** 2026-12-01
 
-**Source:** [LeetCode 1934: Confirmation Rate](https://leetcode.com/problems/confirmation-rate/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. LeetCode runs it in MySQL.
+**Source:** [LeetCode 1934: Confirmation Rate](https://leetcode.com/problems/confirmation-rate/), section "Basic Joins" of the [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan. Solved in MySQL, the dialect LeetCode uses for this problem.
 
 ## Question
 
@@ -66,33 +66,84 @@ Expected output:
 
 ## Approach
 
-_To fill after solving._
+1. Count the confirmed requests and all the requests of each user.
+2. Keep every user who signed up, even the ones with no request.
+3. Divide confirmed by total and round to 2 decimals, with 0 for the users with no request.
 
 ## Query
 
 ```sql
--- my solution
+-- -> number_action: confirmed requests and all requests per user
+WITH number_action AS (
+    SELECT
+        user_id,
+        COUNT(CASE WHEN action = 'confirmed' THEN 1 END) AS request_confirmed,
+        COUNT(action) AS requests
+    FROM Confirmations
+    GROUP BY user_id
+)
+
+-- -> LEFT JOIN: keep every user, even the ones with no request
+-- -> IFNULL: a user with no request gets 0 instead of NULL
+SELECT
+    user_id,
+    IFNULL(ROUND(request_confirmed / requests, 2), 0) AS confirmation_rate
+FROM Signups AS s
+LEFT JOIN number_action AS n
+    USING (user_id);
 ```
 
 ## How it works
 
-_To fill after solving._
+1. **`COUNT(CASE WHEN action = 'confirmed' THEN 1 END)`** counts only the confirmed requests of each user, and **`COUNT(action)`** counts all of them (see Notes).
+2. **`LEFT JOIN number_action USING (user_id)`** starts from `Signups`, so every user is kept. A user with no request (user 6) gets NULL in both counts.
+3. **`ROUND(request_confirmed / requests, 2)`** is the rate, rounded to 2 decimals. For user 6 it is NULL, and **`IFNULL(..., 0)`** turns it into 0 (see Notes).
 
 ## Result
 
-_To fill after solving._
+Output for the example input, matching the expected output:
+
+| user_id | confirmation_rate |
+|---|---|
+| 6 | 0.00 |
+| 3 | 0.00 |
+| 7 | 1.00 |
+| 2 | 0.50 |
 
 ## Notes
 
-_To fill after solving, only if there is something important to know._
+### 1. `CASE` inside `COUNT`: no `ELSE 0`
+
+`COUNT(column)` counts every value that is not NULL, and 0 is not NULL. Without an `ELSE`, the `CASE` returns NULL for the other rows, so `COUNT` skips them and counts only the confirmed ones. With `ELSE 0`, it counts every row.
+
+User 2 has one confirmed and one timeout:
+
+| action | `CASE ... THEN 1 END` | `CASE ... THEN 1 ELSE 0 END` |
+|---|---|---|
+| confirmed | 1 | 1 |
+| timeout | NULL | 0 |
+| `COUNT` | 1 | 2 |
+| `SUM` | 1 | 1 |
+
+`ELSE 0` is right with `SUM`, which adds the values: `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` gives the same result as the `COUNT` without `ELSE`. MySQL has other ways to write the same count (`COUNT(IF(action = 'confirmed', 1, NULL))`, `SUM(action = 'confirmed')`); BigQuery has `COUNTIF(action = 'confirmed')`; PostgreSQL and SQLite have `COUNT(*) FILTER (WHERE action = 'confirmed')`, which MySQL does not support. The `CASE` works in every dialect.
+
+### 2. `IFNULL` for the users with no request
+
+After the `LEFT JOIN`, a user with no request has NULL in both counts, and any calculation with NULL returns NULL. `IFNULL(value, 0)` returns 0 when the value is NULL. `COALESCE(value, 0)` does the same and works in every dialect; `IFNULL` is MySQL (and SQLite and BigQuery).
+
+### 3. Dividing two integers depends on the dialect
+
+Both counts are integers. In MySQL, `/` always returns a decimal, so 1 / 2 = 0.5. In PostgreSQL, SQL Server and SQLite, an integer divided by an integer drops the decimals, so 1 / 2 = 0, and user 2 would get 0.00. There, multiply by 1.0 or `CAST` one side to a decimal first. In BigQuery, `/` returns a `FLOAT64`, so it works like MySQL.
 
 ## Mistakes I made
 
-_To fill after solving._
+- **`ELSE 0` inside `COUNT`:** I first wrote `COUNT(CASE WHEN action = 'confirmed' THEN 1 ELSE 0 END)`. `COUNT` counted the zeros too, so `request_confirmed` was the same as the total of requests, and every user with a request got 1.00 (see Notes).
 
 ## What I learned
 
-_To fill after solving._
+- To count only the rows that meet a condition, use `COUNT(CASE WHEN ... THEN 1 END)` with no `ELSE`, or `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`.
+- After a `LEFT JOIN`, use `IFNULL` or `COALESCE` to turn the NULLs of the rows with no match into a value, such as 0.
+- Integer division is not the same in every dialect: MySQL and BigQuery return decimals, PostgreSQL, SQL Server and SQLite drop them.
 
 ## References
 
