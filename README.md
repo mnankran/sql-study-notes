@@ -30,6 +30,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [001 · Recyclable and Low Fat Products](leetcode/001-recyclable-and-low-fat-products.md) | LeetCode | Select | 2026-11-30 |
 | [002 · Find Customer Referee](leetcode/002-find-customer-referee.md) | LeetCode | Select | 2026-11-30 |
 | [003 · Big Countries](leetcode/003-big-countries.md) | LeetCode | Select | 2026-12-01 |
+| [015 · Not Boring Movies](leetcode/015-not-boring-movies.md) | LeetCode | Basic Aggregate Functions | 2026-12-01 |
 
 ### Joins
 
@@ -71,7 +72,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 36 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 35 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -123,7 +124,7 @@ Solved problems I still need to go back to.
 | 012 | [Students and Examinations](leetcode/012-students-and-examinations.md) | Basic Joins | Joins | Solved, to review | 2026-12-01 |
 | 013 | [Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | Basic Joins | Aggregation | Solved | 2026-12-01 |
 | 014 | [Confirmation Rate](leetcode/014-confirmation-rate.md) | Basic Joins | Aggregation | Solved | 2026-12-01 |
-| 015 | [Not Boring Movies](leetcode/015-not-boring-movies.md) | Basic Aggregate Functions | — | Not solved | — |
+| 015 | [Not Boring Movies](leetcode/015-not-boring-movies.md) | Basic Aggregate Functions | Filtering | Solved | 2026-12-01 |
 | 016 | [Average Selling Price](leetcode/016-average-selling-price.md) | Basic Aggregate Functions | — | Not solved | — |
 | 017 | [Project Employees I](leetcode/017-project-employees-i.md) | Basic Aggregate Functions | — | Not solved | — |
 | 018 | [Percentage of Users Attended a Contest](leetcode/018-percentage-of-users-attended-a-contest.md) | Basic Aggregate Functions | — | Not solved | — |
