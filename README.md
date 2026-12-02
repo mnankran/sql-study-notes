@@ -33,6 +33,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [008 · Customer Who Visited but Did Not Make Any Transactions](leetcode/008-customer-who-visited-but-did-not-make-any-transactions.md) | LeetCode | Basic Joins | 2026-12-01 |
 | [009 · Rising Temperature](leetcode/009-rising-temperature.md) | LeetCode | Basic Joins | 2026-11-30 |
 | [011 · Employee Bonus](leetcode/011-employee-bonus.md) | LeetCode | Basic Joins | 2026-12-01 |
+| [012 · Students and Examinations](leetcode/012-students-and-examinations.md) | LeetCode | Basic Joins | 2026-12-01 |
 
 ### Query Basics
 
@@ -63,7 +64,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 39 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 38 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -75,6 +76,7 @@ Solved problems I still need to go back to.
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Window functions |
 | [009 · Rising Temperature](leetcode/009-rising-temperature.md) | LeetCode | Joins |
 | [010 · Average Time of Process per Machine](leetcode/010-average-time-of-process-per-machine.md) | LeetCode | Subqueries & CTEs |
+| [012 · Students and Examinations](leetcode/012-students-and-examinations.md) | LeetCode | Joins |
 
 ## Index by folder
 
@@ -111,7 +113,7 @@ Solved problems I still need to go back to.
 | 009 | [Rising Temperature](leetcode/009-rising-temperature.md) | Basic Joins | Joins | Solved, to review | 2026-11-30 |
 | 010 | [Average Time of Process per Machine](leetcode/010-average-time-of-process-per-machine.md) | Basic Joins | Subqueries & CTEs | Solved, to review | 2026-12-01 |
 | 011 | [Employee Bonus](leetcode/011-employee-bonus.md) | Basic Joins | Joins | Solved | 2026-12-01 |
-| 012 | [Students and Examinations](leetcode/012-students-and-examinations.md) | Basic Joins | — | Not solved | — |
+| 012 | [Students and Examinations](leetcode/012-students-and-examinations.md) | Basic Joins | Joins | Solved, to review | 2026-12-01 |
 | 013 | [Managers with at Least 5 Direct Reports](leetcode/013-managers-with-at-least-5-direct-reports.md) | Basic Joins | — | Not solved | — |
 | 014 | [Confirmation Rate](leetcode/014-confirmation-rate.md) | Basic Joins | — | Not solved | — |
 | 015 | [Not Boring Movies](leetcode/015-not-boring-movies.md) | Basic Aggregate Functions | — | Not solved | — |
