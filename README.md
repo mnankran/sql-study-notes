@@ -10,7 +10,7 @@ Each folder holds the problems from one source, with its own numbering.
 |---|---|
 | [`datavidhya/`](datavidhya/) | The 12 SQL patterns from Darshil Parmar's video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM), practiced on [DataVidhya](https://datavidhya.com), plus my own variants of them. |
 | [`leetcode/`](leetcode/) | The 50 problems of LeetCode's [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan, numbered in the plan's order and solved in MySQL. The pattern is the plan's section. |
-| [`ga4/`](ga4/) | My own questions on the public GA4 sample dataset in BigQuery (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), the same data behind my portfolio project [lead-to-revenue](https://github.com/mnankran/lead-to-revenue). |
+| [`ga4/`](ga4/) | My own questions and study plan tasks on the public GA4 sample dataset in BigQuery (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), the same data behind my portfolio project [lead-to-revenue](https://github.com/mnankran/lead-to-revenue). |
 
 ## By topic
 
@@ -27,6 +27,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [018 · Percentage of Users Attended a Contest](leetcode/018-percentage-of-users-attended-a-contest.md) | LeetCode | Basic Aggregate Functions | 2026-12-02 |
 | [019 · Queries Quality and Percentage](leetcode/019-queries-quality-and-percentage.md) | LeetCode | Basic Aggregate Functions | 2026-12-02 |
 | [020 · Monthly Transactions I](leetcode/020-monthly-transactions-i.md) | LeetCode | Basic Aggregate Functions | 2026-12-02 |
+| [002 · Events per day](ga4/002-events-per-day.md) | Study plan task | — | 2026-12-02 |
 
 ### Filtering
 
@@ -77,7 +78,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 30 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 30 in LeetCode, 2 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -171,6 +172,9 @@ Solved problems I still need to go back to.
 | # | Query | Topic | Status | Date solved |
 |---|---|---|---|---|
 | 001 | [Extract the domain from a URL](ga4/001-extract-domain-from-url.md) | Text functions | Solved | 2026-11-23 |
+| 002 | [Events per day](ga4/002-events-per-day.md) | Aggregation | Solved | 2026-12-02 |
+| 003 | [Sessions per channel](ga4/003-sessions-per-channel.md) | — | Not solved | — |
+| 004 | [Most viewed pages](ga4/004-top-pages.md) | — | Not solved | — |
 
 ## How each note is organized
 
