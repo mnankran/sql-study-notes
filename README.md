@@ -26,6 +26,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [017 · Project Employees I](leetcode/017-project-employees-i.md) | LeetCode | Basic Aggregate Functions | 2026-12-01 |
 | [018 · Percentage of Users Attended a Contest](leetcode/018-percentage-of-users-attended-a-contest.md) | LeetCode | Basic Aggregate Functions | 2026-12-02 |
 | [019 · Queries Quality and Percentage](leetcode/019-queries-quality-and-percentage.md) | LeetCode | Basic Aggregate Functions | 2026-12-02 |
+| [020 · Monthly Transactions I](leetcode/020-monthly-transactions-i.md) | LeetCode | Basic Aggregate Functions | 2026-12-02 |
 
 ### Filtering
 
@@ -76,7 +77,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 31 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 30 in LeetCode. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -133,7 +134,7 @@ Solved problems I still need to go back to.
 | 017 | [Project Employees I](leetcode/017-project-employees-i.md) | Basic Aggregate Functions | Aggregation | Solved | 2026-12-01 |
 | 018 | [Percentage of Users Attended a Contest](leetcode/018-percentage-of-users-attended-a-contest.md) | Basic Aggregate Functions | Aggregation | Solved | 2026-12-02 |
 | 019 | [Queries Quality and Percentage](leetcode/019-queries-quality-and-percentage.md) | Basic Aggregate Functions | Aggregation | Solved | 2026-12-02 |
-| 020 | [Monthly Transactions I](leetcode/020-monthly-transactions-i.md) | Basic Aggregate Functions | — | Not solved | — |
+| 020 | [Monthly Transactions I](leetcode/020-monthly-transactions-i.md) | Basic Aggregate Functions | Aggregation | Solved | 2026-12-02 |
 | 021 | [Immediate Food Delivery II](leetcode/021-immediate-food-delivery-ii.md) | Basic Aggregate Functions | — | Not solved | — |
 | 022 | [Game Play Analysis IV](leetcode/022-game-play-analysis-iv.md) | Basic Aggregate Functions | — | Not solved | — |
 | 023 | [Number of Unique Subjects Taught by Each Teacher](leetcode/023-number-of-unique-subjects-taught-by-each-teacher.md) | Sorting and Grouping | — | Not solved | — |
