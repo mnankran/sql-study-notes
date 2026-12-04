@@ -9,7 +9,7 @@ Each folder holds the problems from one source, with its own numbering.
 | Folder | What is inside |
 |---|---|
 | [`datavidhya/`](datavidhya/) | The 12 SQL patterns from Darshil Parmar's video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM), practiced on [DataVidhya](https://datavidhya.com), plus my own variants of them. |
-| [`leetcode/`](leetcode/) | The 50 problems of LeetCode's [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan, numbered in the plan's order and solved in MySQL. The pattern is the plan's section. |
+| [`leetcode/`](leetcode/) | The 50 problems of LeetCode's [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan, numbered in the plan's order and solved in MySQL. The pattern is the plan's section. From 051 on, extra LeetCode problems outside the plan, with the pattern "(extra)". |
 | [`ga4/`](ga4/) | My own questions and study plan tasks on the public GA4 sample dataset in BigQuery (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), the same data behind my portfolio project [lead-to-revenue](https://github.com/mnankran/lead-to-revenue). |
 
 ## By topic
@@ -79,7 +79,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 
-**Not solved yet:** 8 in DataVidhya, 30 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 32 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -167,6 +167,8 @@ Solved problems I still need to go back to.
 | 048 | [Group Sold Products By The Date](leetcode/048-group-sold-products-by-the-date.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
 | 049 | [List the Products Ordered in a Period](leetcode/049-list-the-products-ordered-in-a-period.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
 | 050 | [Find Users With Valid E-Mails](leetcode/050-find-users-with-valid-e-mails.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
+| 051 | [Rank Scores](leetcode/051-rank-scores.md) | Window Functions (extra) | — | Not solved | — |
+| 052 | [Department Highest Salary](leetcode/052-department-highest-salary.md) | Window Functions (extra) | — | Not solved | — |
 
 ### GA4
 
