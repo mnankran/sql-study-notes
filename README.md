@@ -78,10 +78,11 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003 · Annual Host Growth Rate (YoY)](datavidhya/003-annual-host-growth-rate.md) | DataVidhya | MoM & YoY Growth | 2026-11-30 |
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
+| [033 · Consecutive Numbers](leetcode/033-consecutive-numbers.md) | LeetCode | Advanced Select and Joins | 2026-12-04 |
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 | [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 30 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 29 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -151,7 +152,7 @@ Solved problems I still need to go back to.
 | 030 | [The Number of Employees Which Report to Each Employee](leetcode/030-the-number-of-employees-which-report-to-each-employee.md) | Advanced Select and Joins | — | Not solved | — |
 | 031 | [Primary Department for Each Employee](leetcode/031-primary-department-for-each-employee.md) | Advanced Select and Joins | — | Not solved | — |
 | 032 | [Triangle Judgement](leetcode/032-triangle-judgement.md) | Advanced Select and Joins | — | Not solved | — |
-| 033 | [Consecutive Numbers](leetcode/033-consecutive-numbers.md) | Advanced Select and Joins | — | Not solved | — |
+| 033 | [Consecutive Numbers](leetcode/033-consecutive-numbers.md) | Advanced Select and Joins | Window functions | Solved | 2026-12-04 |
 | 034 | [Product Price at a Given Date](leetcode/034-product-price-at-a-given-date.md) | Advanced Select and Joins | — | Not solved | — |
 | 035 | [Last Person to Fit in the Bus](leetcode/035-last-person-to-fit-in-the-bus.md) | Advanced Select and Joins | — | Not solved | — |
 | 036 | [Count Salary Categories](leetcode/036-count-salary-categories.md) | Advanced Select and Joins | — | Not solved | — |
