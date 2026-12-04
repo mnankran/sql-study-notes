@@ -78,11 +78,12 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003 · Annual Host Growth Rate (YoY)](datavidhya/003-annual-host-growth-rate.md) | DataVidhya | MoM & YoY Growth | 2026-11-30 |
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
+| [022 · Game Play Analysis IV](leetcode/022-game-play-analysis-iv.md) | LeetCode | Basic Aggregate Functions | 2026-12-04 |
 | [033 · Consecutive Numbers](leetcode/033-consecutive-numbers.md) | LeetCode | Advanced Select and Joins | 2026-12-04 |
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 | [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 29 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 28 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -141,7 +142,7 @@ Solved problems I still need to go back to.
 | 019 | [Queries Quality and Percentage](leetcode/019-queries-quality-and-percentage.md) | Basic Aggregate Functions | Aggregation | Solved | 2026-12-02 |
 | 020 | [Monthly Transactions I](leetcode/020-monthly-transactions-i.md) | Basic Aggregate Functions | Aggregation | Solved | 2026-12-02 |
 | 021 | [Immediate Food Delivery II](leetcode/021-immediate-food-delivery-ii.md) | Basic Aggregate Functions | — | Not solved | — |
-| 022 | [Game Play Analysis IV](leetcode/022-game-play-analysis-iv.md) | Basic Aggregate Functions | — | Not solved | — |
+| 022 | [Game Play Analysis IV](leetcode/022-game-play-analysis-iv.md) | Basic Aggregate Functions | Window functions | Solved | 2026-12-04 |
 | 023 | [Number of Unique Subjects Taught by Each Teacher](leetcode/023-number-of-unique-subjects-taught-by-each-teacher.md) | Sorting and Grouping | — | Not solved | — |
 | 024 | [User Activity for the Past 30 Days I](leetcode/024-user-activity-for-the-past-30-days-i.md) | Sorting and Grouping | — | Not solved | — |
 | 025 | [Product Sales Analysis III](leetcode/025-product-sales-analysis-iii.md) | Sorting and Grouping | — | Not solved | — |
