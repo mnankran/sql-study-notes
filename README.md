@@ -79,8 +79,9 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [003.1 · Annual Host Growth Rate (YoY), calendar-year variant](datavidhya/003.1-annual-host-growth-rate-calendar-year.md) | DataVidhya (my variant) | MoM & YoY Growth | 2026-11-30 |
 | [004 · Consecutive Login Days (3+ Streaks)](datavidhya/004-consecutive-login-streaks.md) | DataVidhya | Gaps and Islands | 2026-11-30 |
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
+| [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 31 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 30 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -169,7 +170,7 @@ Solved problems I still need to go back to.
 | 049 | [List the Products Ordered in a Period](leetcode/049-list-the-products-ordered-in-a-period.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
 | 050 | [Find Users With Valid E-Mails](leetcode/050-find-users-with-valid-e-mails.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
 | 051 | [Rank Scores](leetcode/051-rank-scores.md) | Window Functions (extra) | Window functions | Solved | 2026-12-04 |
-| 052 | [Department Highest Salary](leetcode/052-department-highest-salary.md) | Window Functions (extra) | — | Not solved | — |
+| 052 | [Department Highest Salary](leetcode/052-department-highest-salary.md) | Window Functions (extra) | Window functions | Solved | 2026-12-04 |
 
 ### GA4
 
