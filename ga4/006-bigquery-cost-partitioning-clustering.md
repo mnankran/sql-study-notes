@@ -60,16 +60,20 @@ Table `ga4_lab.events_nov`: 1,472,712 rows, 30 daily partitions, 1.11 GB. The co
 
 Version 2 reads about 5.5% of version 1 (18 times less), only by choosing columns.
 
-**Other measurements**
+**Other measurements: the same queries on both tables**
 
-| Query | Estimate | Bytes processed | Bytes billed |
-|---|---|---|---|
-| Public export, `SELECT *`, all 92 days | 3.34 GB | (not run) | |
-| Public export, `SELECT *`, November (`_TABLE_SUFFIX`) | 1.1 GB | (not run) | |
-| Public export, the 3 columns, November | 61.49 MB | (not run) | |
-| Public export, the 3 columns, one week (`_TABLE_SUFFIX`) | 13.73 MB | (not run) | |
-| `events_nov`, the 3 columns, one week of `event_date` (not the partition column) | 13.73 MB | 0 B (results cached) | 0 B |
-| `events_nov`, only `event_date`, one week of `event_date` | | 3.13 MB | 10 MB |
+Each cell shows bytes processed / bytes billed after running, or the estimate when it was not run. The public export has 92 daily tables (Nov 2020 to Jan 2021); `events_nov` has only November.
+
+| Query | Public export (one table per day) | `events_nov` (partitioned) |
+|---|---|---|
+| `SELECT *`, the whole table | 3.34 GB / 3.34 GB (15.3 s) | 1.11 GB / 1.11 GB (version 1) |
+| `SELECT *`, November (`_TABLE_SUFFIX`) | estimate 1.1 GB | (the whole table is November) |
+| The 3 columns, the whole table | 179.02 MB / 180 MB (6.4 s) | 61.49 MB / 62 MB (version 2) |
+| The 3 columns, November | estimate 61.49 MB | (the whole table is November) |
+| The 3 columns, one week | 13.73 MB / 14 MB (1.0 s), `_TABLE_SUFFIX` | estimate 13.73 MB, filter on `event_date`; the run came from the cache (0 B) |
+| Only `event_date`, one week | 3.13 MB / 10 MB (0.9 s), `_TABLE_SUFFIX` | 3.13 MB / 10 MB, filter on `event_date` |
+
+On the same columns and days, both tables read the same bytes. Choosing columns and filtering days are what cut the cost, on either one.
 
 The `data` column adds about 0.01 GB to `events_nov` (1.11 GB vs. 1.1 GB): a `DATE` takes 8 bytes, and 1,472,712 rows × 8 bytes ≈ 11.8 MB.
 
