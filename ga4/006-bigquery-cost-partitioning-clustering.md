@@ -49,12 +49,29 @@ _To fill after solving._
 
 ## Result
 
-| Version | What changes | Bytes processed |
-|---|---|---|
-| 1 | `SELECT *`, no filter | |
-| 2 | Only the columns needed | |
-| 3 | Columns needed + one week of `data` | |
-| 4 | Columns needed + one week + one `event_name` | |
+Table `ga4_lab.events_nov`: 1,472,712 rows, 30 daily partitions, 1.11 GB. The columns needed are `data` (or `event_date`), `event_name` and `user_pseudo_id`.
+
+| Version | What changes | Estimate (before running) | Bytes processed | Bytes billed | Duration | Slot ms |
+|---|---|---|---|---|---|---|
+| 1 | `SELECT *`, no filter | 1.11 GB | 1.11 GB | 1.11 GB | 8.2 s | 119,402 |
+| 2 | Only the columns needed | 61.49 MB | 61.49 MB | 62 MB | 1.9 s | 5,989 |
+| 3 | Columns needed + one week of `data` | | | | | |
+| 4 | Columns needed + one week + one `event_name` | | | | | |
+
+Version 2 reads about 5.5% of version 1 (18 times less), only by choosing columns.
+
+**Other measurements**
+
+| Query | Estimate | Bytes processed | Bytes billed |
+|---|---|---|---|
+| Public export, `SELECT *`, all 92 days | 3.34 GB | (not run) | |
+| Public export, `SELECT *`, November (`_TABLE_SUFFIX`) | 1.1 GB | (not run) | |
+| Public export, the 3 columns, November | 61.49 MB | (not run) | |
+| Public export, the 3 columns, one week (`_TABLE_SUFFIX`) | 13.73 MB | (not run) | |
+| `events_nov`, the 3 columns, one week of `event_date` (not the partition column) | 13.73 MB | 0 B (results cached) | 0 B |
+| `events_nov`, only `event_date`, one week of `event_date` | | 3.13 MB | 10 MB |
+
+The `data` column adds about 0.01 GB to `events_nov` (1.11 GB vs. 1.1 GB): a `DATE` takes 8 bytes, and 1,472,712 rows × 8 bytes ≈ 11.8 MB.
 
 ## Notes
 
@@ -81,7 +98,7 @@ The public GA4 table is not partitioned: it is *sharded*, one table per day (`ev
 
 - a single schema, while each daily table has its own, and `events_*` uses the schema of the most recent one;
 - less overhead, since BigQuery does not have to open the metadata and permissions of dozens of tables;
-- a filter on a real date column, instead of a text suffix (a filter on `event_date` does not skip any daily table);
+- a filter on a real date column, instead of a text suffix;
 - clustering, and an exact estimate of the bytes before running.
 
 GA4 keeps one table per day by inheritance from the older Universal Analytics export. Copying it into a partitioned table, as in this task, is a common first step.
@@ -91,8 +108,8 @@ GA4 keeps one table per day by inheritance from the older Universal Analytics ex
 Clustering sorts the data inside each partition by up to four columns, like an `ORDER BY` stored on disk. With `CLUSTER BY event_name`, the rows of each day are stored by event name, so each storage block holds a narrow range of names. BigQuery keeps the lowest and highest `event_name` of each block, and a filter such as `event_name = 'purchase'` skips the blocks whose range does not include it.
 
 ```sql
-WHERE data BETWEEN '2020-11-01' AND '2020-11-07'   -- partitioning skips the other 23 days
-  AND event_name = 'purchase'                      -- clustering skips the blocks without purchase
+WHERE data BETWEEN DATE 'YYYY-MM-DD' AND DATE 'YYYY-MM-DD'  -- one week: partitioning skips the other 23 days
+  AND event_name = 'purchase'                                -- clustering skips the blocks without purchase
 ```
 
 Differences from partitioning:
@@ -110,7 +127,50 @@ Clustering saves more on large partitions with many blocks. On small partitions,
 
 `LIMIT` cuts the **result**, not the **reading**: BigQuery reads every requested column of every row and only then returns the first rows. To read less, select fewer columns and filter the partition.
 
-### 5. The explanation in English
+### 5. In the sandbox, old partitions are deleted as soon as they are created
+
+The first copy finished with 30 partitions and **0 rows**. The table details showed why: **Partition expiration: 60 days**. In the BigQuery sandbox (no billing account), partitions expire 60 days after the **partition date**, the value in the `data` column, not the day the table was created. November 2020 is years old, so every partition was born expired and deleted right away. The *physical bytes* (56.84 MB) were the deleted data, kept for a few days for time travel.
+
+The fix was to shift the dates to the last 30 days in `data` and keep the original date in `event_date`:
+
+```sql
+CREATE OR REPLACE TABLE ga4_lab.events_nov
+PARTITION BY data
+CLUSTER BY event_name AS
+SELECT
+  -- Shifts Nov 2020 to the last 30 days: the sandbox deletes partitions older than 60 days
+  DATE_ADD(
+    PARSE_DATE('%Y%m%d', event_date),
+    INTERVAL DATE_DIFF(CURRENT_DATE(), DATE '2020-11-30', DAY) DAY
+  ) AS data,
+  *
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201130';
+```
+
+The partitions still expire, one per day, so the exercise has to be done within about 30 days.
+
+### 6. A filter on another column can also skip partitions
+
+I expected a filter on `event_date` (not the partition column) to read every partition. It estimated 13.73 MB, the same as the week filter on the public export. BigQuery keeps the lowest and highest value of **every** column in each storage block, not only of the partition column. In `events_nov` each partition holds a single `event_date` value, so those values show which partitions are outside the filter.
+
+| Filter | Skips partitions? |
+|---|---|
+| The partition column (`data`) | Always: this is what partitioning guarantees |
+| Another column **aligned** with the partition (`event_date` here, one value per partition) | It can, because the lowest and highest values of each block give it away |
+| Another column **spread** across partitions (e.g. `user_pseudo_id`) | No: every block has a bit of everything |
+
+The middle row only worked because the table was built day by day. The reliable saving is the filter on the partition column.
+
+### 7. The estimate, the cache and the 10 MB minimum
+
+- **Estimate vs. job information.** The editor's estimate is calculated before running. After running, the Job information tab shows *Bytes processed* (what was read) and *Bytes billed* (what is charged). With clustering, the second can be lower than the estimate.
+- **Cached results cost 0 B.** Running the exact same query again returns the stored result: *0 B (results cached)*. To measure a query again, turn off *Use cached results* in More › Query settings.
+- **Minimum of 10 MB.** On-demand pricing charges at least 10 MB per table read in a query, and rounds up to the next MB: 3.13 MB processed were billed as 10 MB, and 61.49 MB as 62 MB.
+- **The script estimate.** With more than one statement in the editor and nothing selected, the message says *This script will process*. Select one statement to see *This query will process*, the estimate of that query alone.
+- **Slot ms** is the compute time: it fell 20 times from version 1 to version 2 (119,402 to 5,989). On-demand pricing charges bytes, not slots, but reading less also makes the query faster.
+
+### 8. The explanation in English
 
 > "Partitioning splits a table into chunks by one column, usually the date. When a query filters on that column, BigQuery only reads the matching partitions, and since you pay for bytes read, the query gets cheaper. GA4 exports one table per day, filtered with `_TABLE_SUFFIX`; copying it into one partitioned table gives a single schema, less overhead and a filter on a real date column.
 >
@@ -118,7 +178,10 @@ Clustering saves more on large partitions with many blocks. On small partitions,
 
 ## Mistakes I made
 
-_To fill after solving._
+- I wrote `` `ga4_lab.events_nov_* `` without the closing backtick and with `_*`. The wildcard is for many daily tables; `events_nov` is one partitioned table, so it is `` `ga4_lab.events_nov` ``.
+- I took the *script* estimate (1.1 GB) as version 1. It was the estimate of the `CREATE TABLE` in the same editor; the table itself was empty.
+- The first copy came out empty: the sandbox deleted the 2020 partitions as soon as they were created (note 5).
+- I used `data` in a query on the public export. The `data` column only exists in my copy; the export has `event_date`, a string.
 
 ## What I learned
 
