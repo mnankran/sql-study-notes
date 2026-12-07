@@ -135,14 +135,29 @@ Details:
 
 ### 2. Partitioned table vs. one table per day (the GA4 export)
 
-The public GA4 table is not partitioned: it is *sharded*, one table per day (`events_20201101`, `events_20201102`...), and `_TABLE_SUFFIX` picks which ones to read. A filter on `_TABLE_SUFFIX` also avoids reading everything, so the bytes are similar. Google still recommends partitioning, because one partitioned table has:
+Both organize the data by day, in different ways:
 
-- a single schema, while each daily table has its own, and `events_*` uses the schema of the most recent one;
-- less overhead, since BigQuery does not have to open the metadata and permissions of dozens of tables;
-- a filter on a real date column, instead of a text suffix;
-- clustering, and an exact estimate of the bytes before running.
+- **The public export (*sharded*)** is 92 separate tables, one per day: `events_20201101`, `events_20201102`... `events_*` joins them, and `_TABLE_SUFFIX` picks which days to open.
+- **`events_nov` (partitioned)** is one table, split inside into 30 partitions, one per day. The filter on `data` picks which partitions to open.
+
+The card did not ask for this comparison; I ran the same queries on both tables to check it (see Other measurements in the Result):
+
+| Query | Public export | `events_nov` |
+|---|---|---|
+| The 3 columns, one week | 13.73 MB | 13.73 MB (estimate) |
+| Only `event_date`, one week | 3.13 MB | 3.13 MB |
+| The 3 columns, November | 61.49 MB (estimate) | 61.49 MB |
+
+**For the same columns and days, both read exactly the same bytes.** In cost, `_TABLE_SUFFIX` does on the daily tables what the partition does on the single table. Google still recommends partitioning, and the advantages are not in the price:
+
+1. **One schema.** Each daily table has its own schema. When GA4 adds a column, the older tables do not have it, and `events_*` uses the schema of the most recent table.
+2. **Less overhead.** A one-year query on the export opens 365 tables, each with its own metadata and permissions. The partitioned table is one table.
+3. **A filter on a real date.** `_TABLE_SUFFIX` is text (`'20201101'`). `data` is a `DATE`, so it works with `BETWEEN`, `DATE_SUB`, `CURRENT_DATE()` and the other date functions.
+4. **Clustering.** Only the partitioned table has it: version 4 (9.77 MB) does not exist on the public export.
 
 GA4 keeps one table per day by inheritance from the older Universal Analytics export. Copying it into a partitioned table, as in this task, is a common first step.
+
+In an interview: *"Sharded and partitioned tables cost the same when you filter the same days. Partitioning wins on everything else: one schema, less overhead, a real date filter, and clustering on top."*
 
 ### 3. Clustering: rows with the same value stored together
 
