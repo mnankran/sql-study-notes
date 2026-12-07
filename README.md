@@ -51,6 +51,12 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [011 · Employee Bonus](leetcode/011-employee-bonus.md) | LeetCode | Basic Joins | 2026-12-01 |
 | [012 · Students and Examinations](leetcode/012-students-and-examinations.md) | LeetCode | Basic Joins | 2026-12-01 |
 
+### Performance
+
+| Exercise | Platform | Pattern | Date solved |
+|---|---|---|---|
+| [006 · BigQuery cost: partitioning and clustering](ga4/006-bigquery-cost-partitioning-clustering.md) | Study plan task | — | 2026-12-07 |
+
 ### Query Basics
 
 | Exercise | Platform | Pattern | Date solved |
@@ -84,7 +90,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 | [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 28 in LeetCode, 2 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 28 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -184,7 +190,7 @@ Solved problems I still need to go back to.
 | 003 | [Sessions per channel](ga4/003-sessions-per-channel.md) | Aggregation | Solved | 2026-12-03 |
 | 004 | [Most viewed pages](ga4/004-top-pages.md) | — | Not solved | — |
 | 005 | [E-commerce funnel by channel](ga4/005-ecommerce-funnel-by-channel.md) | Aggregation | Solved | 2026-12-07 |
-| 006 | [BigQuery cost: partitioning and clustering](ga4/006-bigquery-cost-partitioning-clustering.md) | — | Not solved | — |
+| 006 | [BigQuery cost: partitioning and clustering](ga4/006-bigquery-cost-partitioning-clustering.md) | Performance | Solved | 2026-12-07 |
 
 ## How each note is organized
 

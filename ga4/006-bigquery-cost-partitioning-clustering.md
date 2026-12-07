@@ -1,6 +1,6 @@
 # 006 · BigQuery cost: partitioning and clustering
 
-**Topic:** to fill after solving · **Platform:** Study plan task · **Status:** Not solved · **Date:** —
+**Topic:** Performance · **Platform:** Study plan task · **Status:** Solved · **Date:** 2026-12-07
 
 **Source:** task from my study plan (week 5: cost in BigQuery, partitioning, clustering and the execution plan).
 
@@ -35,17 +35,51 @@ In BigQuery you pay for the bytes a query reads. Make a partitioned and clustere
 
 ## Approach
 
-_To fill after solving._
+1. Copy November into a table partitioned by date (`data`) and clustered by `event_name`. In the sandbox, the dates had to be shifted to the last 30 days (note 5).
+2. Write the same question four times, each version reading less than the one before: every column; only the columns needed; plus one week on the partition column; plus one `event_name` on the clustering column.
+3. For each version, note the estimate before running, and the bytes processed and billed after running (Job information tab).
+4. Run the same queries on the public export, to compare one partitioned table with one table per day.
 
 ## Query
 
 ```sql
--- my solution
+-- Version 1: every column, no filter
+SELECT *
+FROM `peak-sunset-378405.ga4_lab.events_nov`;
+
+-- Version 2: only the columns needed
+SELECT
+  data,
+  event_name,
+  user_pseudo_id
+FROM `peak-sunset-378405.ga4_lab.events_nov`;
+
+-- Version 3: only the columns needed + one week on the partition column
+SELECT
+  data,
+  event_name,
+  user_pseudo_id
+FROM `peak-sunset-378405.ga4_lab.events_nov`
+WHERE data BETWEEN DATE '2026-11-08' AND DATE '2026-11-14';
+
+-- Version 4: version 3 + one event_name (the clustering column)
+SELECT
+  data,
+  event_name,
+  user_pseudo_id
+FROM `peak-sunset-378405.ga4_lab.events_nov`
+WHERE data BETWEEN DATE '2026-11-08' AND DATE '2026-11-14'
+  AND event_name = 'purchase';
 ```
+
+The dates are the first week of the copy: 2020-11-01 to 2020-11-07, shifted to 2026-11-08 to 2026-11-14 (note 5).
 
 ## How it works
 
-_To fill after solving._
+1. **`SELECT *`** reads every column of every partition: 1.11 GB, the whole table.
+2. **Listing the columns** reads only those three. BigQuery stores each column separately (columnar storage), so the heavy GA4 columns (`event_params`, `items`, `device`...) are not read: 61.49 MB.
+3. **`WHERE data BETWEEN DATE ... AND DATE ...`** filters the partition column, so BigQuery opens only 7 of the 30 daily partitions before reading anything: 13.1 MB.
+4. **`AND event_name = 'purchase'`** filters the clustering column. Inside each of the 7 partitions the rows are stored sorted by `event_name`, so the blocks without `purchase` are skipped: 9.77 MB.
 
 ## Result
 
@@ -55,10 +89,13 @@ Table `ga4_lab.events_nov`: 1,472,712 rows, 30 daily partitions, 1.11 GB. The co
 |---|---|---|---|---|---|---|
 | 1 | `SELECT *`, no filter | 1.11 GB | 1.11 GB | 1.11 GB | 8.2 s | 119,402 |
 | 2 | Only the columns needed | 61.49 MB | 61.49 MB | 62 MB | 1.9 s | 5,989 |
-| 3 | Columns needed + one week of `data` | | | | | |
-| 4 | Columns needed + one week + one `event_name` | | | | | |
+| 3 | Columns needed + one week of `data` | (not noted) | 13.1 MB | 14 MB | 1.0 s | 655 |
+| 4 | Columns needed + one week + one `event_name` | 9.77 MB | 9.77 MB | 10 MB | 0.2 s | — |
 
-Version 2 reads about 5.5% of version 1 (18 times less), only by choosing columns.
+- Version 2 reads about 5.5% of version 1 (18 times less), only by choosing columns.
+- Version 3 reads about 21% of version 2: 7 of the 30 days.
+- Version 4 reads 25% less than version 3. The saving is small because each partition here is small (about 2 MB a day in these three columns), with few blocks to skip. In billing it is even smaller, because of the 10 MB minimum: 14 MB to 10 MB.
+- From version 1 to version 4: 1.11 GB to 9.77 MB, about 114 times less.
 
 **Other measurements: the same queries on both tables**
 
@@ -122,10 +159,10 @@ Differences from partitioning:
 |---|---|---|
 | Columns | 1 (date, timestamp or integer) | Up to 4, and their order matters |
 | How it saves | Skips whole partitions | Skips blocks inside each partition |
-| Estimate before running | Exact: the lower bytes show up in the editor | Does not show: the saving only appears after running |
+| Estimate before running | Exact: the lower bytes show up in the editor | May not show: Google treats it as an upper bound. Here it did show (9.77 MB before and after running) |
 | Good for | Filters by period | Filters, `GROUP BY` and `ORDER BY` on frequently used columns |
 
-Clustering saves more on large partitions with many blocks. On small partitions, the difference between versions 3 and 4 may be small.
+Clustering saves more on large partitions with many blocks. On small partitions, the difference between versions 3 and 4 is small: here it went from 13.1 MB to 9.77 MB.
 
 ### 4. `LIMIT` does not reduce the bytes read
 
@@ -178,7 +215,7 @@ The middle row only worked because the table was built day by day. The reliable 
 
 > "Partitioning splits a table into chunks by one column, usually the date. When a query filters on that column, BigQuery only reads the matching partitions, and since you pay for bytes read, the query gets cheaper. GA4 exports one table per day, filtered with `_TABLE_SUFFIX`; copying it into one partitioned table gives a single schema, less overhead and a filter on a real date column.
 >
-> Clustering sorts the data inside each partition by up to four columns, like an ORDER BY stored on disk. Rows with the same value end up in the same blocks, so a filter on that column skips the blocks that don't match. Its savings only show up after the query runs, and they're bigger on large tables. And LIMIT doesn't reduce the bytes read, because it only cuts the result."
+> Clustering sorts the data inside each partition by up to four columns, like an ORDER BY stored on disk. Rows with the same value end up in the same blocks, so a filter on that column skips the blocks that don't match. Its savings may only show up after the query runs, and they're bigger on large tables. And LIMIT doesn't reduce the bytes read, because it only cuts the result."
 
 ## Mistakes I made
 
@@ -189,7 +226,13 @@ The middle row only worked because the table was built day by day. The reliable 
 
 ## What I learned
 
-_To fill after solving._
+- In BigQuery you pay for the bytes read. The order of the savings: choose the columns, filter the partition column, then filter the clustering column.
+- `SELECT *` is the most expensive query there is, and `LIMIT` does not make it cheaper.
+- Check the estimate before running; after running, Job information shows the bytes processed and billed. Billing has a 10 MB minimum and rounds up to the next MB.
+- Only the partition column guarantees that partitions are skipped. Another column can skip them by luck, when its values line up with the partitions.
+- For the same columns and days, a partitioned table and one table per day read the same bytes. Partitioning wins on schema, overhead and clustering.
+- In the sandbox, partitions older than 60 days are deleted as soon as they are created.
+- Cached results cost 0 B; changing the query text, even a comment, skips the cache.
 
 ## References
 
