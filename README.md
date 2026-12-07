@@ -29,6 +29,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [020 · Monthly Transactions I](leetcode/020-monthly-transactions-i.md) | LeetCode | Basic Aggregate Functions | 2026-12-02 |
 | [002 · Events per day](ga4/002-events-per-day.md) | Study plan task | — | 2026-12-02 |
 | [003 · Sessions per channel](ga4/003-sessions-per-channel.md) | Study plan task | — | 2026-12-03 |
+| [005 · E-commerce funnel by channel](ga4/005-ecommerce-funnel-by-channel.md) | Study plan task | — | 2026-12-07 |
 
 ### Filtering
 
@@ -182,6 +183,7 @@ Solved problems I still need to go back to.
 | 002 | [Events per day](ga4/002-events-per-day.md) | Aggregation | Solved | 2026-12-02 |
 | 003 | [Sessions per channel](ga4/003-sessions-per-channel.md) | Aggregation | Solved | 2026-12-03 |
 | 004 | [Most viewed pages](ga4/004-top-pages.md) | — | Not solved | — |
+| 005 | [E-commerce funnel by channel](ga4/005-ecommerce-funnel-by-channel.md) | Aggregation | Solved | 2026-12-07 |
 
 ## How each note is organized
 
