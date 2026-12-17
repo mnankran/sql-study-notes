@@ -10,7 +10,7 @@ Each folder holds the problems from one source, with its own numbering.
 |---|---|
 | [`datavidhya/`](datavidhya/) | The 12 SQL patterns from Darshil Parmar's video [SQL was HARD until I Learned these 12 Patterns](https://www.youtube.com/watch?v=cGtPup-EwrM), practiced on [DataVidhya](https://datavidhya.com), plus my own variants of them. |
 | [`leetcode/`](leetcode/) | The 50 problems of LeetCode's [Top SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan, numbered in the plan's order and solved in MySQL. The pattern is the plan's section. From 051 on, extra LeetCode problems outside the plan, with the pattern "(extra)". |
-| [`ga4/`](ga4/) | My own questions and study plan tasks on the public GA4 sample dataset in BigQuery (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), the same data behind my portfolio project [lead-to-revenue](https://github.com/mnankran/lead-to-revenue). |
+| [`ga4/`](ga4/) | My own questions, practice questions and study plan tasks on the public GA4 sample dataset in BigQuery (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), the same data behind my portfolio project [lead-to-revenue](https://github.com/mnankran/lead-to-revenue). |
 
 ## By topic
 
@@ -96,7 +96,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 | [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 22 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 22 in LeetCode, 4 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -197,6 +197,9 @@ Solved problems I still need to go back to.
 | 004 | [Most viewed pages](ga4/004-top-pages.md) | — | Not solved | — |
 | 005 | [E-commerce funnel by channel](ga4/005-ecommerce-funnel-by-channel.md) | Aggregation | Solved | 2026-12-07 |
 | 006 | [BigQuery cost: partitioning and clustering](ga4/006-bigquery-cost-partitioning-clustering.md) | Performance | Solved | 2026-12-07 |
+| 007 | [Most active users](ga4/007-most-active-users.md) | — | Not solved | — |
+| 008 | [First and last event of each session](ga4/008-first-and-last-event-per-session.md) | — | Not solved | — |
+| 009 | [Top 3 pages per country, every day](ga4/009-top-3-pages-per-country-per-day.md) | — | Not solved | — |
 
 ## How each note is organized
 
