@@ -90,10 +90,11 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [034 · Product Price at a Given Date](leetcode/034-product-price-at-a-given-date.md) | LeetCode | Advanced Select and Joins | 2026-12-16 |
 | [035 · Last Person to Fit in the Bus](leetcode/035-last-person-to-fit-in-the-bus.md) | LeetCode | Advanced Select and Joins | 2026-12-16 |
 | [039 · Movie Rating](leetcode/039-movie-rating.md) | LeetCode | Subqueries | 2026-12-16 |
+| [040 · Restaurant Growth](leetcode/040-restaurant-growth.md) | LeetCode | Subqueries | 2026-12-17 |
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 | [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 25 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 24 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -170,7 +171,7 @@ Solved problems I still need to go back to.
 | 037 | [Employees Whose Manager Left the Company](leetcode/037-employees-whose-manager-left-the-company.md) | Subqueries | — | Not solved | — |
 | 038 | [Exchange Seats](leetcode/038-exchange-seats.md) | Subqueries | — | Not solved | — |
 | 039 | [Movie Rating](leetcode/039-movie-rating.md) | Subqueries | Window functions | Solved | 2026-12-16 |
-| 040 | [Restaurant Growth](leetcode/040-restaurant-growth.md) | Subqueries | — | Not solved | — |
+| 040 | [Restaurant Growth](leetcode/040-restaurant-growth.md) | Subqueries | Window functions | Solved | 2026-12-17 |
 | 041 | [Friend Requests II: Who Has the Most Friends](leetcode/041-friend-requests-ii-who-has-the-most-friends.md) | Subqueries | — | Not solved | — |
 | 042 | [Investments in 2016](leetcode/042-investments-in-2016.md) | Subqueries | — | Not solved | — |
 | 043 | [Department Top Three Salaries](leetcode/043-department-top-three-salaries.md) | Subqueries | — | Not solved | — |
