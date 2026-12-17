@@ -92,10 +92,11 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [039 · Movie Rating](leetcode/039-movie-rating.md) | LeetCode | Subqueries | 2026-12-16 |
 | [040 · Restaurant Growth](leetcode/040-restaurant-growth.md) | LeetCode | Subqueries | 2026-12-17 |
 | [043 · Department Top Three Salaries](leetcode/043-department-top-three-salaries.md) | LeetCode | Subqueries | 2026-12-17 |
+| [046 · Delete Duplicate Emails](leetcode/046-delete-duplicate-emails.md) | LeetCode | Advanced String Functions / Regex / Clause | 2026-12-17 |
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 | [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 23 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 22 in LeetCode, 1 in GA4. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -178,7 +179,7 @@ Solved problems I still need to go back to.
 | 043 | [Department Top Three Salaries](leetcode/043-department-top-three-salaries.md) | Subqueries | Window functions | Solved | 2026-12-17 |
 | 044 | [Fix Names in a Table](leetcode/044-fix-names-in-a-table.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
 | 045 | [Patients With a Condition](leetcode/045-patients-with-a-condition.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
-| 046 | [Delete Duplicate Emails](leetcode/046-delete-duplicate-emails.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
+| 046 | [Delete Duplicate Emails](leetcode/046-delete-duplicate-emails.md) | Advanced String Functions / Regex / Clause | Window functions | Solved | 2026-12-17 |
 | 047 | [Second Highest Salary](leetcode/047-second-highest-salary.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
 | 048 | [Group Sold Products By The Date](leetcode/048-group-sold-products-by-the-date.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
 | 049 | [List the Products Ordered in a Period](leetcode/049-list-the-products-ordered-in-a-period.md) | Advanced String Functions / Regex / Clause | — | Not solved | — |
