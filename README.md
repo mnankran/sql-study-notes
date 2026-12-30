@@ -97,7 +97,7 @@ Every solved problem grouped by its topic (the main type of SQL function used), 
 | [051 · Rank Scores](leetcode/051-rank-scores.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 | [052 · Department Highest Salary](leetcode/052-department-highest-salary.md) | LeetCode | Window Functions (extra) | 2026-12-04 |
 
-**Not solved yet:** 8 in DataVidhya, 22 in LeetCode, 4 in GA4, 1 in Challenges. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
+**Not solved yet:** 8 in DataVidhya, 22 in LeetCode, 4 in GA4, 2 in Challenges. The topic is set after solving, so each problem moves here once it is done. See the index by folder below.
 
 ## To review
 
@@ -207,6 +207,7 @@ Solved problems I still need to go back to.
 | # | Challenge | Topic | Status | Date solved |
 |---|---|---|---|---|
 | 001 | [Top 3 campaigns to renew](challenges/001-top-3-campaigns-to-renew.md) | — | Not solved | — |
+| 002 | [Deduplicate leads](challenges/002-deduplicate-leads.md) | — | Not solved | — |
 
 ## How each note is organized
 
